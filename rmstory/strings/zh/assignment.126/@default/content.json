@@ -1,0 +1,8 @@
+{
+  "content": "并模拟初级管理员犯下的严重错误：\n\n```bash,run\nrm -f /home/sles/ledger.txt\n```\n\n一亿美元，就这样从磁盘上消失了。退出虚拟机控制台：\n\n```bash,run\nexit\n```\n\n\n🧪 任务 2：从快照克隆暂存环境\n========================================================\n\n\n  \n\n\n与其立即恢复生产环境，你将先构建一个**克隆**来验证数据，始终建议采用非破坏性恢复方式。\n\n在",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:40:45.647782+00:00"
+}

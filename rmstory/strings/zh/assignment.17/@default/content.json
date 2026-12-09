@@ -1,0 +1,8 @@
+{
+  "content": "银行在扩张，该架构也是如此。存储空间不足不再意味着复杂的升级工程。只需上架一个新节点，将其裸盘加入存储池，<span id=\"assignment.2.8\"/> 就会在扩展后的架构中自动重新平衡副本，零停机时间，也无需占用周末进行数据迁移。存储容量的扩展方式与计算资源完全相同：按需、渐进式扩展。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:27:02.166065+00:00"
+}

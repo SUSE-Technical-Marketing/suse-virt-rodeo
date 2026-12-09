@@ -1,0 +1,8 @@
+{
+  "content": "<span id=\"ch1.intro1.2\"/> 恰好具备这一功能：**虚拟机模板**。模板将 CPU、内存、磁盘、网络和 cloud-init 整合至单个版本化对象中。结合**多实例创建**，只需一次点击，一份蓝图即可化身为整个机群。\n\n\n\n## 🎯 你的任务目标\n\n1. 打造黄金模板\n2. 在高压下扩展机群\n3. 关停机群\n\n\n\n🔐 登录凭据\n====================\n\n<span id=\"assignment.69.1\"/> UI 与 **Rancher Prime** UI 使用相同的登录凭据。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:43:40.320158+00:00"
+}

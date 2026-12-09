@@ -1,0 +1,8 @@
+{
+  "content": "🚀 展望未来，您的下一步是什么？\n===============================\n\n- 📖 深入研读 [SUSE 虚拟化文档](https://documentation.suse.com/cloudnative/virtualization/latest/en/introduction/overview.html) 中的深层技术架构，不断精进您的技能。\n\n- 🐮 了解如何通过 [<span id=\"assignment.2.15\"/>](https://documentation.suse.com/cloudnative/rancher-manager/latest/en/rancher-manager.html) **大规模管理海量此类集群**（通过一个 Rancher Prime 管理每个分支数据中心中的每一个 <span id=\"ch1.intro1.2\"/> 集群）。\n\n- 🧪 在家中自行搭建：<span id=\"ch1.intro1.2\"/> 是开源的。获取 ISO 镜像，将其安装在任何闲置的 x86 设备上，即可运行您自己的虚拟机。\n\n- 🤝 在这条探索之路上，您绝非孤军奋战：SUSE 客户始终将 <span id=\"assignment.167.1\"/> 评为业内顶尖水平，而且客户的反馈会直接推动产品的演进。与 SUSE 合作意味着您拥有参与决策的席位，而不仅是工单队列中的一个编号。这就是开源的与众不同之处。\n\n- 💬 与您的 SUSE 代表交流，探讨当面对**您**放置在机房最隐蔽角落的遗留集群时，这个故事又将如何书写。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:47:36.348705+00:00"
+}

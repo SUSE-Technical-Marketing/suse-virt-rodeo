@@ -1,0 +1,8 @@
+{
+  "content": "☁️ 什么是 <span id=\"assignment.2.8\"/>？\n====================\n\n<span id=\"assignment.2.8\"/> 是内置于 <span id=\"ch1.intro1.2\"/> 中可供您使用的分布式存储系统。它将位于每个节点上的原始磁盘进行池化，转化为统一的共享存储架构。\n\n默认情况下，它创建的每个卷都会跨多个节点进行多副本复制，因此磁盘故障或节点重启绝不会导致数据丢失。无需 SAN，无需独立的存储团队，一套系统即可同时满足虚拟机和容器的需求。\n\n它已开箱即用，但您也可以自由换用任何其他 <span id=\"assignment.2.9\"/> 驱动程序：绝无供应商锁定。\n\n\n🖥️ 任务 1：检查物理节点拓扑\n=============================================\n\n\n\n  \n\n\n\n前往",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:26:29.136165+00:00"
+}

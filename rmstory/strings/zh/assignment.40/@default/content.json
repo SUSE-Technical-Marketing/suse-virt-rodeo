@@ -1,0 +1,8 @@
+{
+  "content": "2. 点击 <span id=\"assignment.19.3\"/>\n\n您刚刚创建的镜像将以 <span id=\"assignment.40.1\"/> 状态显示在列表中。您可以在进度列中关注其进度。\n\n继续进行下一个任务；下载完成后，屏幕右上角的**通知铃铛**中会显示一条提醒。\n\n\n> [!NOTE]\n> 下载在服务器端运行，来自该实验自身网络上的本地镜像源，因此只需几秒钟即可完成。一旦 <span id=\"assignment.2.8\"/> 完成复制，该镜像将变为 **<span id=\"assignment.6.17\"/>**。\n\n\n🚀 任务 2：配置计算引擎\n===========================================\n\n\n在此任务中，我们将创建我们的第一台虚拟机。\n\n\n> [!NOTE]\n> 在收到指示之前，请勿点击 <span id=\"assignment.19.3\"/>。\n\n\n  \n\n\n\n导航至 <span id=\"assignment.40.2\"/> 并点击 <span id=\"assignment.19.3\"/> 按钮。\n\n<span id=\"assignment.40.3\"/>\n\n- <span id=\"assignment.19.4\"/>:",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:29:54.232321+00:00"
+}

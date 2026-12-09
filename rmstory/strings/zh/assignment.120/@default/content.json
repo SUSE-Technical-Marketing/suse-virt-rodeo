@@ -1,0 +1,8 @@
+{
+  "content": "## 🎯 你的任务目标\n\n1. 模拟记录的创建与销毁\n2. 从快照克隆暂存环境\n3. 验证暂存沙箱中的数据\n4. 恢复生产系统\n5. 连接 <span id=\"assignment.120.1\"/>\n6. 设置定时备份\n\n\n\n🔐 登录凭据\n====================\n\n<span id=\"assignment.69.1\"/> UI 与 **Rancher Prime** UI 使用相同的凭据。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:40:07.026516+00:00"
+}

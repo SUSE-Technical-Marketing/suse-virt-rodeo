@@ -1,0 +1,8 @@
+{
+  "content": "1. 查看 <span id=\"assignment.79.1\"/> 列并**记下**网关运行在哪个节点上：您需要以此证明它确实发生了迁移\n2. 点击其所在行最右侧的 \n3. 从上下文菜单中选择 <span id=\"assignment.79.2\"/>\n4. 从下拉列表中选择一个不同的、安全的目标节点\n5. 点击 <span id=\"assignment.74.2\"/>\n\n在后台，<span id=\"assignment.2.3\"/> 会通过网络将虚拟机的实时内存页复制到目标节点，同时跟踪并重新复制繁忙网关在传输过程中修改的任何内存页，直到能够在零点几秒内完成冻结、切换并在新节点上恢复执行。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:34:21.617052+00:00"
+}

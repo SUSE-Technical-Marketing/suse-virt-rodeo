@@ -1,0 +1,8 @@
+{
+  "content": "## 软件定义网络的两个层级\n\n<span id=\"ch1.intro1.2\"/> 为您提供从经典 VLAN 划分到企业级 SDN 的全方位功能——而银行过去曾不得不为此单独购买闭源 SDN 许可证：\n\n| 层级 | 技术 | 今晚用途 |\n|-------|-----------|-------------|\n| L2 / VLAN 桥接 | **<span id=\"assignment.2.14\"/>** | 用于隔离数据库的金库 VLAN |\n| SDN / 隔离覆盖区 | **<span id=\"assignment.2.13\"/>** | 无外部路径的私有子网，甚至支持重叠的 CIDR |\n\n\n\n## 🎯 你的任务目标\n\n1. 为生产环境连接一个闭环物理网络\n2. 为开发环境构建一个同样隔离的 SDN\n3. 学习如何将虚拟机迁移至新网络\n\n\n\n🔐 登录凭据\n====================\n\n<span id=\"assignment.69.1\"/> UI 与 <span id=\"assignment.2.12\"/> UI 使用相同的凭据。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:37:39.402886+00:00"
+}

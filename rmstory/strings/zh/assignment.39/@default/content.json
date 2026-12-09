@@ -1,0 +1,8 @@
+{
+  "content": "，导航到左侧面板中的 **<span id=\"assignment.6.3\"/>**，并确认基础 <span id=\"assignment.39.1\"/> 操作系统镜像存在且被标记为 **<span id=\"assignment.6.17\"/>**。\n\n> [!NOTE]\n> <span id=\"ch1.intro1.2\"/> 中的 <span id=\"assignment.6.3\"/> 是全集群范围的黄金母盘。从该镜像启动的每个虚拟机都会获得其专属的写时复制（copy-on-write）磁盘。镜像本身绝不会被修改。\n\n**如果镜像缺失**，您可以在几秒钟内自行添加，无需等待存储管理员。\n\n镜像可以通过 URL 创建、从您的工作站上传，或者通过 <span id=\"assignment.39.2\"/> 从现有卷导出：\n\n\n  \n\n\n例如，我们来添加一个新镜像：\n\n1. 转到左侧面板上的 **<span id=\"assignment.6.3\"/>** 并点击 <span id=\"assignment.19.3\"/>，然后填写以下详细信息：\n   - <span id=\"assignment.39.3\"/>: official-images\n   - <span id=\"assignment.19.4\"/>: 自动填充\n   - 基本信息:\n     - <span id=\"assignment.39.4\"/>:",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:29:44.738232+00:00"
+}

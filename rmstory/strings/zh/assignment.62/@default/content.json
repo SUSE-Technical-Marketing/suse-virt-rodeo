@@ -1,0 +1,8 @@
+{
+  "content": "，来看看平台实际上为你创建了什么：\n\n- **黄金镜像也是 API 对象：**\n\n```bash,wrap,run\nkubectl --kubeconfig .rodeo/harvester-kubeconfig get virtualmachineimages -A\n```\n\n- **该虚拟机是一个 <span id=\"assignment.2.2\"/> 资源：**\n\n```bash,wrap,run\nkubectl --kubeconfig .rodeo/harvester-kubeconfig get virtualmachines -n prod\n```\n\n- **运行中的实例及其所在节点和 IP**（即你用于 SSH 的同一个 IP）：\n\n```bash,wrap,run\nkubectl --kubeconfig .rodeo/harvester-kubeconfig get vmi -n prod -o wide\n```\n\n- **磁盘是由 <span id=\"assignment.2.8\"/> 支持的普通 <span id=\"assignment.62.1\"/>：**\n\n```bash,wrap,run\nkubectl --kubeconfig .rodeo/harvester-kubeconfig get pvc -n prod\n```\n\n你应该能在列表中看到 `market-data-vol`：<span id=\"assignment.62.2\"/>。\n\n💼 为什么这很重要？\n========================\n\n- **数天缩短至数分钟。** 原本依赖工单、跨多团队的资源配置流程缩减为了两分钟的自助服务工作流，<span id=\"assignment.62.3\"/>\n- **由构建保证的一致性。** 黄金镜像加上 cloud-init 意味着量化分析人员请求的每个引擎在启动时都完全一致、配置完备且即开即用。\n- **无闲置存储。** <span id=\"assignment.6.4\"/> 会按需从共享的 <span id=\"assignment.2.8\"/> 池中划分分配。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:32:14.071254+00:00"
+}

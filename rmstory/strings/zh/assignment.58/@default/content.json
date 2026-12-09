@@ -1,0 +1,8 @@
+{
+  "content": "调度规则使您能够将关键系统与其他工作负载隔离开来，例如，将交易引擎固定在低延迟节点上，而批处理作业则共享其余节点。此处保留“任何可用节点”至关重要：正是它使下一章中的零停机疏散成为可能。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:31:33.898835+00:00"
+}

@@ -1,0 +1,8 @@
+{
+  "content": "严格来说，确实*存在*一个交接时刻：一旦内存复制收敛，在执行切换到新节点的最后那一瞬间，虚拟机会冻结片刻，即一次微中断。在规格合理的基础设施上，它完全不会被察觉；即便在这个运行着虚拟化*套*虚拟化*套*虚拟化的实验室里，你最多能察觉到的也只是 ping 延迟略微偏高。\n\n回到",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:35:14.562139+00:00"
+}

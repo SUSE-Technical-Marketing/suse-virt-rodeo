@@ -1,0 +1,8 @@
+{
+  "content": "- **将 UI 存储类视为 API 对象**：工作区以及两个存储层：\n\n```bash,wrap,run\nkubectl --kubeconfig .rodeo/harvester-kubeconfig get namespace dev -o wide; kubectl --kubeconfig .rodeo/harvester-kubeconfig get storageclasses;\n```\n\n- **为新工作区打上标签**，以便未来的自动化流程轻松定位它：\n\n```bash,wrap,run\nkubectl --kubeconfig .rodeo/harvester-kubeconfig label namespace dev stage=dev\n```\n\n💼 为什么这很重要？\n==============================================\n\n- **孤岛彻底消除。** 虚拟机和容器共享节点、存储以及同一支运维团队。数据中心内部的“冷热鸿沟”不复存在。\n- **无需面临陡峭的再培训门槛。** 容器团队掌握的 <span id=\"assignment.2.2\"/> 技能现在同样可以管理虚拟机资产；而虚拟机团队则可以使用由 <span id=\"assignment.2.2\"/> API 支撑的、熟悉的图形化点击界面。\n- **命名空间带来治理能力。** 金融工作负载运行在独立的 `prod` 中，拥有专属的配额、策略和访问控制。审计人员定会对此青睐有加。\n- **存储现在有了明确的成本考量。** 副本数是一个可调节的选项，而非固定不变的默认配置。生产数据保留三份是因为必须确保可靠；一次性沙箱环境只保留一份，因为它们本就不该产生超出预期的成本。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:28:36.025378+00:00"
+}

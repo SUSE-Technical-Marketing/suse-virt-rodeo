@@ -1,0 +1,8 @@
+{
+  "content": "> [!NOTE]\n> **当微秒关乎金钱：** 高频交易业务所要求的远不止放置规则和专用硬件。<span id=\"ch1.intro1.2\"/> 可以将**专用 CPU 核心绑定**到虚拟机、实现硬件直通、利用 **SR-IOV**（同时支持网卡和 GPU）进行硬件虚拟化，并将数据中心 GPU 切分为硬件隔离的 **MIG 分区**，使多个虚拟机在共享一块 GPU 的同时免受“嘈杂邻居”干扰。为虚拟机分配专用物理资源能够换取**可预测且一致的延迟**。本练习仅用于教学目的，不构成搭建高频交易应用的推荐配置方案。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:31:41.921715+00:00"
+}

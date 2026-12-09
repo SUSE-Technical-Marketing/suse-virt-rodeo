@@ -1,0 +1,8 @@
+{
+  "content": "并通过 SSH 登录到其中一台 <span id=\"ch1.intro1.2\"/> 主机：\n```bash,run\nrodeo ssh harvester1\n```\n2. 检查 <span id=\"assignment.25.1\"/> 节点上的 <span id=\"assignment.2.8\"/> 文件夹：你将看到一些文件夹和文件：\n```bash,run\nls /var/lib/harvester/defaultdisk\n```\n3. 在 replicas 文件夹内，该节点持有的每个卷副本都有一个对应的文件夹：\n```bash,wrap,run\nls /var/lib/harvester/defaultdisk/replicas/\n```\n4. 输入 exit 退出主机：\n```bash,run\nexit\n```\n\n> [!NOTE]\n> 三个副本意味着三倍的磁盘占用空间。对于生产环境的花费来说，这是合理的权衡。但对于开发人员在周五就会删除的一次性测试虚拟机而言，这是一种浪费。副本数量是一项**策略**，而不是不可改变的物理定律，策略可以按工作负载进行调整。\n\n🧅 任务 4：为开发团队构建成本层级的存储类\n=====================================================================\n\n\n\n  \n\n\n\n开发团队的沙箱不需要生产级别的复制机制，他们需要的是廉价、快速的迭代。<span id=\"assignment.25.2\"/>\n\n在",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:28:04.634355+00:00"
+}

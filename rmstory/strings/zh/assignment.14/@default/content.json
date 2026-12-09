@@ -1,0 +1,8 @@
+{
+  "content": "## 面向两个世界的统一架构\n\n你阐释了 <span id=\"ch1.intro1.2\"/> 的精妙架构：通过在 **<span id=\"assignment.2.2\"/> 基础**之上采用先进的开源技术，该平台不仅仅是*容纳*虚拟机：更是将它们视作**容器生态系统中的原生公民**。重量级的虚拟机将与敏捷的容器并肩运行，由完全相同的编排引擎统一管理：\n\n| 虚拟化世界 | <span id=\"assignment.14.1\"/> 世界 | 在 <span id=\"ch1.intro1.2\"/> 上实现统一 |\n|---------------------|----------------|-------------------------------|\n| Hypervisor 宿主机 | <span id=\"assignment.2.2\"/> 节点 | **一套节点同时运行两者** |\n| Hypervisor 管理控制台 | 容器工具 | **底层统一平台**。<span id=\"ch1.intro1.2\"/> 运行虚拟机，Rancher Prime 指挥集群与容器 |\n| SAN 存储阵列 | <span id=\"assignment.2.9\"/> 卷 | **<span id=\"assignment.2.8\"/> 同时服务虚拟机和 Pod** |\n\n最后一行正是你的起点。每个虚拟机磁盘、每个容器的持久卷，全部都承载在同一个分布式存储架构之上，而并非所有工作负载都需要相同的成本标价。\n\n\n\n## 🎯 你的任务目标\n\n1. 检查物理节点拓扑\n2. 准备专用工作空间\n3. 了解 <span id=\"assignment.2.8\"/> 如何复制数据\n4. 为开发团队构建成本分层的存储类\n\n\n\n🔐 登录凭据\n====================\n\n**<span id=\"ch1.intro1.2\"/>** UI 和 <span id=\"assignment.2.12\"/> UI 使用相同的凭据。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:26:18.674949+00:00"
+}

@@ -1,0 +1,8 @@
+{
+  "content": "📚 更多信息\n===================\n\n- [<span id=\"ch1.intro1.2\"/>：概述](https://documentation.suse.com/cloudnative/virtualization/latest/en/introduction/overview.html)\n- [创建 <span id=\"assignment.6.2\"/>](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/create-vm.html)\n- [实时迁移](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/live-migration.html)\n- [备份与恢复](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/backup-restore.html)\n- [集群网络](https://documentation.suse.com/cloudnative/virtualization/latest/en/networking/cluster-network.html)",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:47:50.816883+00:00"
+}

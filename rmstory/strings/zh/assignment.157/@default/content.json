@@ -1,0 +1,8 @@
+{
+  "content": "，UI、主机群和 API 都保持一致：\n\n- **将模板作为 API 对象进行检查**：模板及其版本也是资源：\n\n```bash,wrap,run\nkubectl --kubeconfig .rodeo/harvester-kubeconfig get virtualmachinetemplates,virtualmachinetemplateversions -n prod\n```\n\n- **以 yaml 格式获取模板定义**：\n\n```bash,wrap,run\nkubectl --kubeconfig .rodeo/harvester-kubeconfig get virtualmachinetemplates -n prod prod-basic -o yaml > template_prod-basic.yaml\ntemplate_version_name=`kubectl --kubeconfig .rodeo/harvester-kubeconfig get virtualmachinetemplateversions -n prod -o name |grep '/prod-basic-'`\nkubectl --kubeconfig .rodeo/harvester-kubeconfig get -n prod ${template_version_name} -o yaml >> template_prod-basic.yaml\n```\n\n您可以查看文件 `template_prod-basic.yaml`：\n\n\n```bash,wrap,run\nless template_prod-basic.yaml\n```\n\n\n它包含的定义与您在任务 1 中用于创建模板的定义类似。\n\n\n\n💼 为什么这很重要？\n==============================================\n\n- **自有硬件上的弹性。** <span id=\"assignment.157.1\"/>\n- **从工程层面消除人为错误。** 机器源自带有版本控制的黄金蓝图，而非凭记忆和肌肉反应：配置漂移绝不会在凌晨 2 点发生。\n- **全生命周期经济性。** 资源下线只需勾选并点击一下，因此临时容量绝不会变成永久成本，这与以往的 <span id=\"ch1.intro1.1\"/> 无序蔓延截然相反。\n\n点击 <span id=\"assignment.32.1\"/> 继续。⚔️\n\n📚 更多信息\n===================",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:45:54.103696+00:00"
+}

@@ -1,0 +1,8 @@
+{
+  "content": ": <span id=\"assignment.40.2\"/> 页面、你定义的 **Networks**、**Templates** 蓝图，以及 **Backup & Snapshot** 历史：本周的每一次危机都在这里留下了印记。\n\n- **设计你自己的危机。** 从零开始创建一台新 VM：挑选镜像、配置规格、配置 cloud-init、创建快照、执行热迁移。这次没有指导步骤。你已经知道该怎么做了。\n\n- **面向命令行爱好者（可选）：** API 任你掌控：\n\n```bash,run\nkubectl --kubeconfig .rodeo/harvester-kubeconfig get vm -A && kubectl  --kubeconfig .rodeo/harvester-kubeconfig get network-attachment-definitions -A && kubectl --kubeconfig .rodeo/harvester-kubeconfig get VirtualMachineBackup -A\n```",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:47:19.155021+00:00"
+}

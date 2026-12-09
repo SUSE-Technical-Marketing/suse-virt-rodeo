@@ -1,0 +1,8 @@
+{
+  "content": "- <span id=\"assignment.114.1\"/>: <span id=\"assignment.114.2\"/>\n  - <span id=\"assignment.114.3\"/>: <span id=\"assignment.114.2\"/>\n\n点击 <span id=\"assignment.19.3\"/>。\n\n现在您可以将网络 prod/secure-loop-dev 分配给任何虚拟机，并且它只能与同一网络上的虚拟机通信。\n\n\n如果您想查看 ovn-cluster 虚拟私有云标签页上的拓扑结构，请点击 <span id=\"assignment.114.4\"/>，这在您拥有多个子网时特别有用。\n\n\n🎯 任务 3：为虚拟机配置新网络\n=====================================================\n\n\n您已经拥有了两个新的隔离网络。现在该向您的同行演示如何将它们挂载到虚拟机上了。\n\n\n  \n\n\n<span id=\"assignment.114.5\"/>\n\n返回 <span id=\"assignment.40.2\"/> 仪表板并找到目标虚拟机（ **webserver-prod** ）：\n\n1. 点击该行中的 ，然后选择 <span id=\"assignment.114.6\"/>\n2. 转到 <span id=\"assignment.107.1\"/> 标签页\n3. 为生产系统选择网络 prod/secure-loop-prod，或为开发系统选择 prod/secure-loop-dev\n4. 点击 <span id=\"assignment.114.7\"/>\n5. 再次点击 ，然后选择 <span id=\"assignment.114.8\"/>\n\n虚拟机启动并连接到新网络。无需等待其启动完成。\n\n\n\n> [!IMPORTANT]\n> 在大多数情况下，如果虚拟机当前正在运行，您必须**先将其停止**才能激活硬件修改。\n\n\n\n🏋️ 额外演练：针对对命令行感兴趣的人（可选）\n==========================================================\n\n刚接触 <span id=\"assignment.2.2\"/>？**请随意跳过**：我们已经创建好了隔离网络。这些可选演练使用纯 <span id=\"assignment.2.2\"/> 工具添加了一个额外的隔离网络。\n\n**QA 需要一个额外的隔离网络：<span id=\"assignment.2.2\"/> 网络策略。** 我们需要在 QA 中复现此设置，以确保在进入生产环境时不会发生意外情况，并在 VLAN 隔离之下的 Pod 级别应用严格的策略来丢弃未授权的流量。在",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:39:01.012377+00:00"
+}

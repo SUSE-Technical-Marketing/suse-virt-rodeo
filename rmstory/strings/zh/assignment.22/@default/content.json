@@ -1,0 +1,8 @@
+{
+  "content": "，前往 <span id=\"assignment.22.1\"/> 并点击 harvester-longhorn。\n\n请注意 <span id=\"assignment.22.2\"/> 字段：它被设置为 **3**。从该类创建的每个卷都会获得三个完整副本，分布在三个不同的节点上。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:27:40.845209+00:00"
+}

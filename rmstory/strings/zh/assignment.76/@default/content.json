@@ -1,0 +1,8 @@
+{
+  "content": ". 您需要一个持续的心跳监控，以证明在疏散过程中网络连接保持不中断。\n\n从 <span id=\"assignment.76.1\"/> 启动心跳监控：\n\n```bash,run\nssh -o StrictHostKeyChecking=accept-new  sles@[[ Instruqt-Var key=\"PAYMENT_GATEWAY_IP\" hostname=\"kvm-host\" ]] 'ping 192.168.122.1'\n\n```\n\n> [!IMPORTANT]\n> 让 ping 在终端中保持持续运行。**请勿停止。**不断滚动的回复信息流是实现零停机时间的证明。将焦点切回到 <span id=\"ch1.intro1.2\"/> UI。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:33:57.823551+00:00"
+}

@@ -1,0 +1,8 @@
+{
+  "content": "注意 <span id=\"assignment.27\"/> 部分，在这里我们可以指定网络在何处可用。\n\n2. 在 <span id=\"assignment.109.1\"/> 下，将 <span id=\"assignment.109.2\"/> 设置为 ens5\n\n3. 点击 <span id=\"assignment.19.3\"/>\n\n\n\n  \n\n\n现在在其之上定义面向 VM 的网络。选择 <span id=\"assignment.109.3\"/> 并点击 <span id=\"assignment.19.3\"/> 来定义一个新的安全边界：\n\n- <span id=\"assignment.39.3\"/>: prod\n- <span id=\"assignment.19.4\"/>:",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:38:05.311696+00:00"
+}

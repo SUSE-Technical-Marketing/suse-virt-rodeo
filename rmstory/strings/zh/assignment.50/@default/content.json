@@ -1,0 +1,8 @@
+{
+  "content": "这满足了交易员对辅助高速数据盘的需求。在后台，两个磁盘都会变成复制<span id=\"assignment.2.8\"/>卷，即使物理磁盘在交易途中损坏，市场数据也依然得以保存。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:30:43.780767+00:00"
+}

@@ -1,0 +1,8 @@
+{
+  "content": "- **查看迁移记录**（谁被迁移、何时迁移、从何处迁至何处）：\n\n```bash,wrap,run\nkubectl --kubeconfig .rodeo/harvester-kubeconfig get virtualmachineinstancemigrations -A\n```\n\n- **检查已完成迁移的详细信息：**\n\n```bash,wrap,run\nkubectl --kubeconfig .rodeo/harvester-kubeconfig describe virtualmachineinstancemigrations -A | grep -A 10 \"Status\"\n```\n\n- **未雨绸缪：** 如果某个*节点*在来得及迁移之前毫无预警地发生故障，会发生什么？检查每个虚拟机的运行策略（run strategy）：<span id=\"ch1.intro1.2\"/> 可以自动将虚拟机从故障主机重新调度：\n\n```bash,wrap,run\nkubectl --kubeconfig .rodeo/harvester-kubeconfig get vm -A -o custom-columns=NAME:.metadata.name,RUNSTRATEGY:.spec.runStrategy\n```\n\n> [!NOTE]\n> **不仅限于计算：** 同样的零停机理念也适用于*磁盘*。<span id=\"ch1.intro1.2\"/> 支持**就地存储热迁移**（在无需停止虚拟机的情况下，在不同存储后端之间移动正在运行的虚拟机卷，例如从 <span id=\"assignment.2.8\"/> 迁移到外部 <span id=\"assignment.2.9\"/> 阵列）。今晚疏散计算资源，下个季度疏散存储资源，而网关对这两者都毫无察觉。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:36:50.991508+00:00"
+}

@@ -1,0 +1,8 @@
+{
+  "content": "> [!IMPORTANT]\n> 由于本实验运行在**嵌套配置**上，I/O 性能会比平时略慢，置备过程需要几分钟时间。在虚拟机启动期间，我们为您准备了一些活动！请前往“附加演练”（Bonus Drills），了解如何使用 CLI 与 <span id=\"ch1.intro1.2\"/> API 进行交互。<span id=\"ch1.intro1.2\"/> 中的一切都是 <span id=\"assignment.2.2\"/> 对象，这意味着您可以通过底层 RKE2 集群，借助 <span id=\"assignment.2.2\"/> API 对其进行管理。\n> 完成后，请返回任务 3。\n\n🖥️ 任务 3：访问 Web 控制台\n=================================\n\n监控",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:31:51.852367+00:00"
+}

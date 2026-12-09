@@ -1,0 +1,8 @@
+{
+  "content": "🧱 任务 1：连接闭环物理网络\n=================================================\n\n我们的团队已为 <span id=\"ch1.intro1.2\"/> 节点配置了一个额外的专用网卡（NIC），该网卡以物理闭环的方式相连。让我们将其用于传输最重要的流量，并创建一个隔离的生产网络。\n\n在",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:37:44.897590+00:00"
+}

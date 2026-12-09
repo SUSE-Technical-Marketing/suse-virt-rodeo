@@ -1,0 +1,8 @@
+{
+  "content": "引擎必须在**可预测的地址**上启动，而不是使用 DHCP 分配的任意地址。在 <span id=\"assignment.57.1\"/> 字段中输入：\n\n```yaml\nversion: 2\nethernets:\n  enp1s0:\n    addresses:\n      - 192.168.122.50/24\n    gateway4: 192.168.122.1\n    nameservers:\n      addresses:\n        - 192.168.122.1\n```\n\nCloud-init 会在首次启动时应用这两项配置：<span id=\"assignment.57.2\"/> 将在 `192.168.122.50` 上线，完全无需任何部署后的手动设置。\n\n> [!NOTE]\n> 这就是 **cloud-init**，各大主流公有云都在使用的同款行业标准机制。\n> 在实际场景中，针对该服务器的用途会有更完善的自动化流程和专用模板。\n\n\n现在我们已经完成了配置，请点击 <span id=\"assignment.19.3\"/> 初始化虚拟机的部署。\n\n无需等待其完成启动，请继续进行下一个任务。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:31:25.655214+00:00"
+}

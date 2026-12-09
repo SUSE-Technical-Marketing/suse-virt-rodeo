@@ -1,0 +1,8 @@
+{
+  "content": "，导航至左侧菜单，并点击 **<span id=\"assignment.6.1\"/>**。\n\n1. 点击列表中**其中一台主机**的名称\n2. 浏览界面并查看不同的选项，以更好地了解其运作方式。观察如何为虚拟机磁盘配置原始块设备。您在此处看到的每个磁盘都会成为 <span id=\"assignment.2.8\"/> 分布式存储池 <span id=\"assignment.16.1\"/> 的一部分。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:26:37.341299+00:00"
+}

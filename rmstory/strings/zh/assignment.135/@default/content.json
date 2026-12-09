@@ -1,0 +1,8 @@
+{
+  "content": "3. 点击 <span id=\"assignment.19.3\"/>\n\n从现在起，平台将每五小时将虚拟机备份到 NFS 保管库，保留最近的五个副本，并在连续两次运行失败时暂停计划。一次设置，永久保护。\n\n\n\n🔍 任务 5：验证暂存沙箱中的数据\n=================================================\n\n\n  \n\n\n既然 core-services-staging-verify 已启动并运行，让我们验证该文件是否存在。\n\n由于该虚拟机没有网络，这次我们将使用图形控制台。\n\n在",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:41:58.858004+00:00"
+}

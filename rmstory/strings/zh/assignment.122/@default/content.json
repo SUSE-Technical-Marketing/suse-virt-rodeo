@@ -1,0 +1,8 @@
+{
+  "content": "，登录虚拟机（虚拟机启动可能需要几分钟）：\n\n```bash,wrap,run\nwhile [[ \"${IPA}\" ==  \"\" ]]; do IPA=`kubectl --kubeconfig .rodeo/harvester-kubeconfig get vmi core-services -n prod -o jsonpath='{.status.interfaces[0].ipAddress}'|grep -v ':'`; sleep 5; echo -n '.'; done ; while [[ \"$?\" != \"0\" ]] ; do ssh -T -o StrictHostKeyChecking=accept-new sles@${IPA} 2>/dev/null ; sleep 5; done ; ssh -o StrictHostKeyChecking=accept-new sles@${IPA}\n\n```\n\n准确输入以下内容，将高度敏感的交易记录生成到磁盘：\n\n```bash,wrap,run\necho \"CLIENT: BRUCE WAYNE | AMOUNT: 100,000,000 | STATUS: CLEARED\" > /home/sles/ledger.txt\n```\n\n**现在捕获基线。**切换到",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:40:21.948204+00:00"
+}

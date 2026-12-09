@@ -1,0 +1,8 @@
+{
+  "content": "2. 点击其所在行右侧的 \n3. 选择 <span id=\"assignment.74.1\"/>，然后在提示确认后点击 <span id=\"assignment.74.2\"/>。\n4. 等待其状态变为 <span id=\"assignment.74.3\"/>\n\n这将暂停其 CPU 周期，为您的紧急操作分配最大化的硬件资源。\n\n> [!NOTE]\n> 这并非绝对必要：我们已经为热迁移流量配置了专用网络。此处包含该内容仅用于教学目的。",
+  "original_language": null,
+  "status": "draft",
+  "source_checksum": null,
+  "updated_by": "rmstory.engines:gemini",
+  "date_updated": "2026-12-09T12:33:44.294175+00:00"
+}
