@@ -2,10 +2,8 @@
 slug: the-invisible-intruder-networking
 id: 6y9uhwn9zyll
 type: challenge
-title: "<span id="assignment.100" lang="en" hist="vertrex-bank">\U0001F575️ Chapter 5: The Invisible Intruder</span>"
-teaser: <span id="assignment.101" lang="en" hist="vertrex-bank">A 2 AM security alert. The public web server shares a flat network with the
-  bank's most sensitive database. Build a software-defined vault and lock the database
-  inside.</span>
+title: "<span id="assignment.100" lang="zh" hist="vertrex-bank">🕵️ 第五章：隐形入侵者</span>"
+teaser: <span id="assignment.101" lang="zh" hist="vertrex-bank">凌晨两点的安全警报。公共 Web 服务器与银行最敏感的数据库处于同一个扁平网络中。构建一个软件定义保险库，并将数据库锁定在其中。</span>
 tabs:
 - id: 69jpoti7gjds
   title: SUSE Virtualization UI
@@ -28,12 +26,8 @@ difficulty: intermediate
 timelimit: 3000
 enhanced_loading: null
 ---
-<span id="assignment.102" lang="en" hist="vertrex-bank">
-
-🕵️ Chapter 5: The Invisible Intruder
-=====================================
-
-</span>
+<span id="assignment.102" lang="zh" hist="vertrex-bank">🕵️ 第五章：隐形入侵者
+=====================================</span>
 
 <style type="text/css">
   * {
@@ -158,43 +152,39 @@ enhanced_loading: null
 
 <div id="501" class="story">
 
-<span id="assignment.103" lang="en" hist="vertrex-bank">
-It is now two in the morning. The datacenter is quiet, save for the rhythmic humming of the cooling fans. You are drinking stale coffee and reviewing the daily telemetry logs when your screen flashes <span class="danger">red</span>. A critical, high-priority alert from the Security Operations Center overrides your dashboard.
+<span id="assignment.103" lang="zh" hist="vertrex-bank">现在是凌晨两点。数据中心里一片寂静，只有散热风扇发出有节奏的嗡鸣声。你一边喝着放凉的咖啡，一边审查每日遥测日志，突然，屏幕上红光闪烁。一条来自安全运营中心的高优先级紧急警报强行弹窗，覆盖了你的控制面板。
 
-An automated vulnerability scan has detected a severe architectural flaw: the bank's public-facing marketing **web server** is sitting on the exact same flat network layer as the highly classified <b class="highlightcopy">insider-threat-db</b> virtual machine.
+自动化漏洞扫描检测到了一个严重的架构缺陷：银行面向公众的营销**Web服务器**，竟然与高度机密的 insider-threat-db（内部威胁数据库）虚拟机处于完全相同的扁平网络层上。
 
-If a threat actor were to compromise the public website, they would have a direct, unimpeded lateral path straight into the bank's most sensitive internal security database. In a traditional infrastructure, fixing this would require waking up the senior network engineering team, physically re-cabling switch ports in the dark, and risking catastrophic routing loops.
+如果威胁行为者攻破了这个公开网站，他们就能获得一条直接且畅通无阻的横向通路，长驱直入银行最敏感的内部安全数据库。在传统基础架构中，要修复这一问题，不仅得叫醒资深网络工程师团队，还得在漆黑的机房里重新插拔跳线调整交换机端口，甚至要冒着产生灾难性路由环路的巨大风险。
 
-You don't need physical cables. You have the power of **software-defined networking** at your fingertips. You must construct an impenetrable digital vault and lock the database inside it — before an intrusion can occur.
-</span>
+但你不需要物理线缆。**软件定义网络**的力量就在你的指尖。你必须在入侵发生前，构建一个坚不可摧的数字保险库，将数据库牢牢锁在其中。</span>
 
 </div>
 
-<span id="assignment.104" lang="en" no>
-## <b class="hovereffect">Two layers of software-defined networking</b>
+<span id="assignment.104" lang="zh" no>## 软件定义网络的两个层级
 
-<b class="virt"><span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span></b> gives you the full spectrum, from classic VLAN segmentation to enterprise SDN, capabilities the bank used to pay a separate closed-source SDN license for:
+<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 为您提供从经典 VLAN 划分到企业级 SDN 的全方位功能——而银行过去曾不得不为此单独购买闭源 SDN 许可证：
 
-| Layer | Technology | Use tonight |
+| 层级 | 技术 | 今晚用途 |
 |-------|-----------|-------------|
-| L2 / VLAN bridging | **<span id="assignment.2.14" lang="nolang" no>Multus</span>** | The vault VLAN isolating the database |
-| SDN / isolated overlay zones | **<span id="assignment.2.13" lang="nolang" no>Kube-OVN</span>** | Private subnets with no external path, even overlapping CIDRs |
+| L2 / VLAN 桥接 | **<span id="assignment.2.14" lang="nolang" no>Multus</span>** | 用于隔离数据库的金库 VLAN |
+| SDN / 隔离覆盖区 | **<span id="assignment.2.13" lang="nolang" no>Kube-OVN</span>** | 无外部路径的私有子网，甚至支持重叠的 CIDR |
 
-<div class="missionbox">
 
-## 🎯 Your Quest Objectives
 
-1. Connect a closed-loop physical network for production
-2. Build an equally isolated SDN for development
-3. Learn how to move VMs into the new networks
+## 🎯 你的任务目标
 
-</div>
+1. 为生产环境连接一个闭环物理网络
+2. 为开发环境构建一个同样隔离的 SDN
+3. 学习如何将虚拟机迁移至新网络
 
-🔐 Login Credentials
+
+
+🔐 登录凭据
 ====================
 
-The <span id="assignment.69.1" lang="nolang" no>**SUSE Virtualization**</span> UI and <span id="assignment.2.12" lang="nolang" no>**Rancher Prime**</span> UI use the same credentials.
-  </span>
+<span id="assignment.69.1" lang="nolang" no>**SUSE Virtualization**</span> UI 与 <span id="assignment.2.12" lang="nolang" no>**Rancher Prime**</span> UI 使用相同的凭据。</span>
 
 <span id="assignment.10" lang="nolang" no>Username</span>:
 
@@ -218,33 +208,15 @@ admin
 
 
 
-<span id="assignment.106" lang="en" no>
-🧱 Task 1: Connect a closed loop physical network
+<span id="assignment.106" lang="zh" no>🧱 任务 1：连接闭环物理网络
 =================================================
 
-Our team has set up the <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> nodes with an extra dedicated NIC that is connected in a physically closed loop. Let's use it for our most precious traffic and create an isolated production network.
+我们的团队已为 <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 节点配置了一个额外的专用网卡（NIC），该网卡以物理闭环的方式相连。让我们将其用于传输最重要的流量，并创建一个隔离的生产网络。
 
-In the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.107" lang="en" no>, navigate to <span id="assignment.107.1" lang="nolang" no>**Networks**</span> in the left menu, then select <span id="assignment.107.2" lang="nolang" no>**Cluster Network Configuration**</span>:
+在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.107" lang="zh" no>，在左侧菜单中导航至 <span id="assignment.107.1" lang="nolang" no>**Networks**</span>，然后选择 <span id="assignment.107.2" lang="nolang" no>**Cluster Network Configuration**</span>：
 
-1. Click <span id="assignment.107.3" lang="nolang" no>**Create a Cluster Network**</span>
-2. Set the <span id="assignment.19.4" lang="nolang" no>**Name**</span> to:
-</span>
-
-<div class="cred">
-
-```txt
-closed-loop
-```
-
-</div>
-
-<span id="assignment.108" lang="en" no>
-3. Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>
-
-The new cluster network appears in the list. Now assign it a physical interface: click <span id="assignment.108.1" lang="nolang" no>**Create Network Configuration**</span> on the same row as the <b class="highlightcopy">closed-loop</b> cluster network, then fill in the following details:
-
-1. Set the <span id="assignment.19.4" lang="nolang" no>**Name**</span> to:
-</span>
+1. 点击 <span id="assignment.107.3" lang="nolang" no>**Create a Cluster Network**</span>
+2. 将 <span id="assignment.19.4" lang="nolang" no>**Name**</span> 设置为：</span>
 
 <div class="cred">
 
@@ -254,23 +226,35 @@ closed-loop
 
 </div>
 
-<span id="assignment.109" lang="en" no>
-Notice the <span id="assignment.27" lang="nolang" no>**Node Selector**</span> section, in here we can specify where the network will be available.
+<span id="assignment.108" lang="zh" no>3. 点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>
 
-2. Under <span id="assignment.109.1" lang="nolang" no>**Uplink**</span>, set <span id="assignment.109.2" lang="nolang" no>**NICs**</span> to <b class="highlightcopy">ens5</b>
+新的集群网络会出现在列表中。现在为其分配一个物理接口：在闭环集群网络所在的同一行中点击 <span id="assignment.108.1" lang="nolang" no>**Create Network Configuration**</span>，然后填写以下详细信息：
 
-3. Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>
+1. 将 <span id="assignment.19.4" lang="nolang" no>**Name**</span> 设置为：</span>
 
+<div class="cred">
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter5-closed-loop.gif"/>
+```txt
+closed-loop
+```
+
 </div>
 
-Now define the VM-facing network on top of it. Select <span id="assignment.109.3" lang="nolang" no>**Virtual Machine Networks**</span> and click <span id="assignment.19.3" lang="nolang" no>**Create**</span> to define a new secure perimeter:
+<span id="assignment.109" lang="zh" no>注意 <span id="assignment.27" lang="nolang" no>**Node Selector**</span> 部分，在这里我们可以指定网络在何处可用。
 
-- <span id="assignment.39.3" lang="nolang" no>**Namespace**</span>: <b class="highlightcopy">prod</b>
-- <span id="assignment.19.4" lang="nolang" no>**Name**</span>:
-</span>
+2. 在 <span id="assignment.109.1" lang="nolang" no>**Uplink**</span> 下，将 <span id="assignment.109.2" lang="nolang" no>**NICs**</span> 设置为 ens5
+
+3. 点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>
+
+
+
+  
+
+
+现在在其之上定义面向 VM 的网络。选择 <span id="assignment.109.3" lang="nolang" no>**Virtual Machine Networks**</span> 并点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span> 来定义一个新的安全边界：
+
+- <span id="assignment.39.3" lang="nolang" no>**Namespace**</span>: prod
+- <span id="assignment.19.4" lang="nolang" no>**Name**</span>:</span>
 
 <div class="cred">
 
@@ -280,35 +264,33 @@ secure-loop-prod
 
 </div>
 
-<span id="assignment.110" lang="en" no>
-- <span id="assignment.110.1" lang="nolang" no>Basics</span>:
-  - <span id="assignment.110.2" lang="nolang" no>**Type**</span>: <b class="highlightcopy">UntaggedNetwork</b>
-  - <span id="assignment.110.3" lang="nolang" no>**Cluster Network**</span>: <b class="highlightcopy">closed-loop</b>
+<span id="assignment.110" lang="zh" no>- <span id="assignment.110.1" lang="nolang" no>Basics</span>:
+  - <span id="assignment.110.2" lang="nolang" no>**Type**</span>: UntaggedNetwork
+  - <span id="assignment.110.3" lang="nolang" no>**Cluster Network**</span>: closed-loop
 
-Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>.
-
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter5-secure-loop-prod.gif"/>
-</div>
-
-Back in the <span id="assignment.109.3" lang="nolang" no>**Virtual Machine Networks**</span> list, <b class="highlightcopy">secure-loop-prod</b> appears with <span id="assignment.110.4" lang="nolang" no>**Active**</span> status.
+点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>。
 
 
+  
 
-🔒 Task 2: Create a closed loop SDN
+
+返回 <span id="assignment.109.3" lang="nolang" no>**Virtual Machine Networks**</span> 列表，secure-loop-prod 会显示为 <span id="assignment.110.4" lang="nolang" no>**Active**</span> 状态。
+
+
+
+🔒 任务 2：创建闭环 SDN
 ===================================
 
-Now create the same type of isolation for the development environment. <span id="assignment.110.5" lang="en" hist="vertrex-bank">Adding new NICs and cabling is expensive, a development environment does not need that many dedicated resources, so this time you will use a **software-defined network**.</span>
+现在为开发环境创建相同类型的隔离。<span id="assignment.110.5" lang="zh" hist="vertrex-bank">添加新的网卡和布线成本高昂，开发环境不需要那么多专用资源，因此这次你将使用**软件定义网络**。</span>
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter5-secure-loop-dev.gif"/>
-</div>
 
-Go to <span id="assignment.110.6" lang="nolang" no>**Networks > Virtual Machine Networks**</span> and click <span id="assignment.19.3" lang="nolang" no>**Create**</span>, then fill in the following details:
+  
 
-- <span id="assignment.39.3" lang="nolang" no>**Namespace**</span>: <b class="highlightcopy">prod</b>
-- <span id="assignment.19.4" lang="nolang" no>**Name**</span>:
-</span>
+
+前往 <span id="assignment.110.6" lang="nolang" no>**Networks > Virtual Machine Networks**</span> 并点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>，然后填写以下详细信息：
+
+- <span id="assignment.39.3" lang="nolang" no>**Namespace**</span>: prod
+- <span id="assignment.19.4" lang="nolang" no>**Name**</span>:</span>
 
 <div class="cred">
 
@@ -318,20 +300,18 @@ secure-loop-dev
 
 </div>
 
-<span id="assignment.111" lang="en" no>
-- <span id="assignment.110.1" lang="nolang" no>Basics</span>:
-  - <span id="assignment.110.2" lang="nolang" no>**Type**</span>: <b class="highlightcopy">OverlayNetwork</b>
+<span id="assignment.111" lang="zh" no>- <span id="assignment.110.1" lang="nolang" no>Basics</span>:
+  - <span id="assignment.110.2" lang="nolang" no>**Type**</span>: OverlayNetwork
 
-Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>.
+点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>。
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter5-secure-vpc-dev.gif"/>
-</div>
 
-Now create the SDN subnet. Go to <span id="assignment.111.1" lang="nolang" no>**Virtual Private Cloud**</span>, and on the tab of the <b class="highlightcopy">ovn-cluster</b> Virtual Private Cloud click <span id="assignment.111.2" lang="nolang" no>**Create Subnet**</span>, then fill in the following details:
+  
 
-- <span id="assignment.19.4" lang="nolang" no>**Name**</span>:
-</span>
+
+现在创建 SDN 子网。前往 <span id="assignment.111.1" lang="nolang" no>**Virtual Private Cloud**</span>，在 ovn-cluster 虚拟私有云的选项卡上点击 <span id="assignment.111.2" lang="nolang" no>**Create Subnet**</span>，然后填写以下详细信息：
+
+- <span id="assignment.19.4" lang="nolang" no>**Name**</span>:</span>
 
 <div class="cred">
 
@@ -341,10 +321,8 @@ secure-vpc-dev
 
 </div>
 
-<span id="assignment.112" lang="en" no>
-- <span id="assignment.112.1" lang="nolang" no>Basic</span>:
-  - <span id="assignment.112.2" lang="nolang" no>**CIDR**</span>:
-</span>
+<span id="assignment.112" lang="zh" no>- <span id="assignment.112.1" lang="nolang" no>Basic</span>:
+  - <span id="assignment.112.2" lang="nolang" no>**CIDR**</span>:</span>
 
 <div class="cred">
 
@@ -354,10 +332,8 @@ secure-vpc-dev
 
 </div>
 
-<span id="assignment.113" lang="en" no>
-  - <span id="assignment.113.1" lang="nolang" no>**Provider**</span>: <b class="highlightcopy">prod/secure-loop-dev</b>
-  - <span id="assignment.113.2" lang="nolang" no>**Gateway IP**</span>:
-</span>
+<span id="assignment.113" lang="zh" no>- <span id="assignment.113.1" lang="nolang" no>**Provider**</span>: prod/secure-loop-dev
+  - <span id="assignment.113.2" lang="nolang" no>**Gateway IP**</span>:</span>
 
 <div class="cred">
 
@@ -367,53 +343,52 @@ secure-vpc-dev
 
 </div>
 
-<span id="assignment.114" lang="en" no>
-  - <span id="assignment.114.1" lang="nolang" no>**Dynamic Host Configuration Protocol (DHCP)**</span>: <span id="assignment.114.2" lang="nolang" no><b class="highlightcopy">Enabled</b></span>
+<span id="assignment.114" lang="zh" no>- <span id="assignment.114.1" lang="nolang" no>**Dynamic Host Configuration Protocol (DHCP)**</span>: <span id="assignment.114.2" lang="nolang" no><b class="highlightcopy">Enabled</b></span>
   - <span id="assignment.114.3" lang="nolang" no>**Private Subnet**</span>: <span id="assignment.114.2" lang="nolang" no><b class="highlightcopy">Enabled</b></span>
 
-Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>.
+点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>。
 
-Now you can assign the network <b class="highlightcopy">prod/secure-loop-dev</b> to any VM, and it will only be able to communicate with the VMs on the same network.
-
-
-If you are curious to see the topology on the tab of the <b class="highlightcopy">ovn-cluster</b> Virtual Private Cloud click <span id="assignment.114.4" lang="nolang" no>**Topology**</span>, this is especially useful when you have multiple subnets.
+现在您可以将网络 prod/secure-loop-dev 分配给任何虚拟机，并且它只能与同一网络上的虚拟机通信。
 
 
-🎯 Task 3: Configure VMs with the new networks
+如果您想查看 ovn-cluster 虚拟私有云标签页上的拓扑结构，请点击 <span id="assignment.114.4" lang="nolang" no>**Topology**</span>，这在您拥有多个子网时特别有用。
+
+
+🎯 任务 3：为虚拟机配置新网络
 =====================================================
 
 
-You have two new isolated networks. Now it is time to show your peers how to attach them to a VM.
+您已经拥有了两个新的隔离网络。现在该向您的同行演示如何将它们挂载到虚拟机上了。
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter5-webserver-secure-network.gif"/>
-</div>
 
-<span id="assignment.114.5" lang="en" hist="vertrex-bank">You are not making the change yourself, just walking through how it is done, for that we will choose the production server:</span>
+  
 
-Return to the <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span> dashboard and locate the target virtual machine ( **webserver-prod** ):
 
-1. Click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> on its row and select <span id="assignment.114.6" lang="nolang" no>**Edit Config**</span>
-2. Go to the <span id="assignment.107.1" lang="nolang" no>**Networks**</span> tab
-3. Select the network <b class="highlightcopy">prod/secure-loop-prod</b> for production systems, or <b class="highlightcopy">prod/secure-loop-dev</b> for development systems
-4. Click <span id="assignment.114.7" lang="nolang" no>**Save**</span>
-5. Click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> again and select <span id="assignment.114.8" lang="nolang" no>**Restart**</span>
+<span id="assignment.114.5" lang="zh" hist="vertrex-bank">您不需要亲自进行更改，只是演示一下具体是如何操作的，为此我们将选择生产服务器：</span>
 
-The VM boots connected to the new network. Don't wait for it to finish.
+返回 <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span> 仪表板并找到目标虚拟机（ **webserver-prod** ）：
+
+1. 点击该行中的 ，然后选择 <span id="assignment.114.6" lang="nolang" no>**Edit Config**</span>
+2. 转到 <span id="assignment.107.1" lang="nolang" no>**Networks**</span> 标签页
+3. 为生产系统选择网络 prod/secure-loop-prod，或为开发系统选择 prod/secure-loop-dev
+4. 点击 <span id="assignment.114.7" lang="nolang" no>**Save**</span>
+5. 再次点击 ，然后选择 <span id="assignment.114.8" lang="nolang" no>**Restart**</span>
+
+虚拟机启动并连接到新网络。无需等待其启动完成。
 
 
 
 > [!IMPORTANT]
-> For most cases if a VM is currently running, you must **stop it first** to activate the hardware modification.
+> 在大多数情况下，如果虚拟机当前正在运行，您必须**先将其停止**才能激活硬件修改。
 
 
 
-🏋️ Bonus Drills: for the command-line curious (optional)
+🏋️ 额外演练：针对对命令行感兴趣的人（可选）
 ==========================================================
 
-New to <span id="assignment.2.2" lang="nolang" no>Kubernetes</span>? **Skip ahead freely**: we have the isolated networks already created. These optional drills add an extra isolated network with pure <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> tooling.
+刚接触 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span>？**请随意跳过**：我们已经创建好了隔离网络。这些可选演练使用纯 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> 工具添加了一个额外的隔离网络。
 
-**An extra isolated network is needed for QA: <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> network policies.** We need to be able to replicate this setup in QA to make sure there are no surprises when moving into production, apply a strict policy that drops unauthorized traffic at the pod level, underneath the VLAN isolation. In the </span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.115" lang="en" no>, apply a default deny-all ingress policy to the secure namespace:
+**QA 需要一个额外的隔离网络：<span id="assignment.2.2" lang="nolang" no>Kubernetes</span> 网络策略。** 我们需要在 QA 中复现此设置，以确保在进入生产环境时不会发生意外情况，并在 VLAN 隔离之下的 Pod 级别应用严格的策略来丢弃未授权的流量。在</span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.115" lang="zh" no>，对安全命名空间应用默认全部拒绝的入站策略：
 
 ```bash,run
 cat << EOF | kubectl --kubeconfig .rodeo/harvester-kubeconfig apply -f -
@@ -429,14 +404,14 @@ spec:
 EOF
 ```
 
-Confirm the policy is enforced:
+确认策略已生效：
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get networkpolicy -n prod
 ```
 
 
-Create a completely independent zone for the forensics team:
+为取证团队创建一个完全独立的区域：
 
 ```bash,run
 cat << EOF | kubectl --kubeconfig .rodeo/harvester-kubeconfig apply -f -
@@ -473,27 +448,26 @@ EOF
 ```
 
 > [!NOTE]
-> Each zone gets its own dedicated network (and therefore its own isolated logical switch), which is what makes the isolation real. <span id="assignment.2.13" lang="nolang" no>Kube-OVN</span> still enforces one rule per VPC: no two subnets in the same VPC (`ovn-cluster`) may share a CIDR, even on different networks, which is why `forensics-zone` uses a different block. True overlapping address space between zones is possible too, it just requires a second custom VPC, out of scope for this drill.
+> 每个区域都会获得自己的专属网络（并因此获得各自隔离的逻辑交换机），这正是实现真正隔离的关键所在。<span id="assignment.2.13" lang="nolang" no>Kube-OVN</span> 仍然强制执行每个 VPC 的一条规则：同一 VPC（`ovn-cluster`）中的任意两个子网都不能共享 CIDR，即便位于不同网络中也是如此，这就是为什么 `forensics-zone` 使用了不同的网段。区域之间真正重叠的地址空间也是可行的，只是需要第二个自定义 VPC，这超出了本次演练的范围。
 
-Verify both zones exist with `natOutgoing: false`: no path out, no path in:
+验证两个区域均已存在且配置了 `natOutgoing: false`：无出向路径，亦无入向路径：
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get subnets.kubeovn.io -o custom-columns=NAME:.metadata.name,CIDR:.spec.cidrBlock,PRIVATE:.spec.private,NAT:.spec.natOutgoing
 ```
 
-Two vaults, two independent private networks, zero shared packets. A VM attached to either zone can talk to its neighbors in the same subnet and to **nothing else**: micro-segmentation without a proprietary SDN license, built and torn down entirely in software.
+两个保险库，两个独立的私有网络，零共享数据包。挂载到任一区域的虚拟机只能与同一子网内的邻居通信，**无法与其它任何对象通信**：无需专有 SDN 许可证即可实现微隔离，完全在软件层面构建与销毁。
 
-💼 Why does this matter?
+💼 为什么这很重要？
 ==============================================
 
-- **Segmentation at 2 AM, in software.** What used to be a re-cabling project with change-control meetings became three minutes of configuration, while the threat window was still closed.
-- **Defense-in-depth by default.** VLAN isolation at layer 2, network policies at the pod layer, and private SDN subnets: three independent walls from one platform.
-- **Compliance evidence built in.** Every network, policy, and subnet is a versionable YAML object: the security auditors get proof, not promises.
+- **凌晨 2 点，纯软件实现的隔离。** 曾经需要召开变更控制会议并重新拉线的繁琐工程，如今只需三分钟配置即可搞定，同时威胁窗口仍处于关闭状态。
+- **默认纵深防御。** 第 2 层的 VLAN 隔离、Pod 层的网络策略以及私有 SDN 子网：单一平台构筑起三重独立防线。
+- **内置合规证据。** 每个网络、策略和子网都是可版本控制的 YAML 对象：安全审计人员获得的是实打实的证据，而非空口承诺。
 
-Click <span id="assignment.32.1" lang="nolang" no>**Check**</span> to continue. ⏪
+点击 <span id="assignment.32.1" lang="nolang" no>**Check**</span> 继续。⏪
 
-📚 More information
-===================
-</span>
+📚 更多信息
+===================</span>
 
 - [Cluster Networking](https://documentation.suse.com/cloudnative/virtualization/latest/en/networking/cluster-network.html)

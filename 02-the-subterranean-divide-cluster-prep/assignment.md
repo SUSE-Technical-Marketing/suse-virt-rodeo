@@ -2,10 +2,8 @@
 slug: the-subterranean-divide-cluster-prep
 id: tmmoesxdhg4b
 type: challenge
-title: "<span id="assignment.12" lang="en" hist="vertrex-bank">\U0001F6D7 Chapter 2: The Subterranean Divide</span>"
-teaser: <span lang="en" hist="vertrex-bank" id="ts2">Two hardware silos, two teams that barely speak. Descend into the datacenter,
-  map the node topology, and give every disk in the fabric a price tag the bank can
-  live with.</span>
+title: "<span id="assignment.12" lang="zh" hist="vertrex-bank">🛗 第二章：地下鸿沟</span>"
+teaser: <span lang="zh" hist="vertrex-bank" id="ts2">两个硬件孤岛，两个几乎不相往来的团队。深入数据中心，梳理节点拓扑，并为架构中的每一块硬盘定出一个银行能接受的价格。</span>
 tabs:
 - id: gix6w5fqkxd6
   title: SUSE Virtualization UI
@@ -28,12 +26,7 @@ difficulty: basic
 timelimit: 2400
 enhanced_loading: null
 ---
-<span lang="en" hist="vertrex-bank" id="ts2">
-
-🛗 Chapter 2: The Subterranean Divide
-======================================
-
-</span>
+<span lang="zh" hist="vertrex-bank" id="ts2">两个硬件孤岛，两个几乎不相往来的团队。深入数据中心，梳理节点拓扑，并为架构中的每一块硬盘定出一个银行能接受的价格。</span>
 
 <style type="text/css">
   * {
@@ -163,47 +156,43 @@ document.querySelectorAll('.cred .my-3 > div:first-child button').forEach(functi
 
 <div id="201" class="story">
 
-<span id="assignment.13" lang="en" hist="vertrex-bank">
-Sarah leads you out of the quiet executive suites, into a secure elevator, and down into the bank's subterranean datacenter. The ambient temperature drops sharply as the heavy steel biometric doors lock behind you. The room hums with the deafening, relentless roar of industrial cooling systems.
+<span id="assignment.13" lang="zh" hist="vertrex-bank">莎拉领着你走出安静的高管套房，走入一部安保电梯，下行来到银行的地下数据中心。随着身后沉重的钢制生物识别门落锁，周围的温度骤降。整个房间回荡着工业冷却系统震耳欲聋、永不停歇的轰鸣声。
 
-She gestures to the left side of the room, where rows of sleek, densely packed server chassis blink with rapid blue lights. *"Those run our mobile banking APIs,"* she shouts over the fan noise. *"Pure microservices. Fully containerized and agile."*
+她指了指房间左侧，那里整齐密集地排列着数排线条流畅的服务器机箱，闪烁着急促的蓝光。“那些运行着我们的手机银行API，”她顶着风扇的噪音大声喊道，“纯微服务，完全容器化，高度敏捷。”
 
-She then points to the right side of the room, dominated by hulking, archaic server cabinets radiating an uncomfortable amount of heat. *"And those are the legacy monolithic virtual machines holding the core transaction ledgers. Two completely different worlds. Two different hardware silos. Two different engineering teams that barely even speak to each other."*
+随后她又指向房间右侧，那里伫立着庞大而陈旧的服务器机柜，散发着令人不适的滚滚热浪。“而那些则是承载着核心交易账本的传统单体虚拟机。两个截然不同的世界，两座互不相通的硬件孤岛，以及两个平时几乎老死不相往来的工程团队。”
 
-You walk between the two rows, feeling the distinct temperature differential. *"That divide ends today,"* you tell her.
-</span>
+你走在这两排机柜之间，感受着明显的温差。“这种鸿沟今天就将终结，”你对她说。</span>
 
 </div>
 
-<span id="assignment.14" lang="en" no>
-## <b class="hovereffect">One fabric for two worlds</b>
+<span id="assignment.14" lang="zh" no>## 面向两个世界的统一架构
 
-You explain the elegant architecture of <b class="virt"><span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span></b>: by using advanced open-source technologies on a **<span id="assignment.2.2" lang="nolang" no>Kubernetes</span> foundation**, the platform does not just *tolerate* virtual machines: it treats them as **native citizens of the container ecosystem**. The heavy virtual machines will run side-by-side with the nimble containers, managed by the exact same orchestration engine:
+你阐释了 <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 的精妙架构：通过在 **<span id="assignment.2.2" lang="nolang" no>Kubernetes</span> 基础**之上采用先进的开源技术，该平台不仅仅是*容纳*虚拟机：更是将它们视作**容器生态系统中的原生公民**。重量级的虚拟机将与敏捷的容器并肩运行，由完全相同的编排引擎统一管理：
 
-| Virtualization world | <span id="assignment.14.1" lang="nolang" no>Container</span> World | Unified on <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> |
+| 虚拟化世界 | <span id="assignment.14.1" lang="nolang" no>Container</span> 世界 | 在 <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 上实现统一 |
 |---------------------|----------------|-------------------------------|
-| Hypervisor hosts | <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> nodes | **One set of nodes runs both** |
-| Hypervisor management console | Container tooling | **One platform underneath**. <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> runs the VMs, Rancher Prime commands the clusters and the containers |
-| SAN storage arrays | <span id="assignment.2.9" lang="nolang" no>CSI</span> volumes | **<span id="assignment.2.8" lang="nolang" no>Longhorn</span> serves VMs and pods alike** |
+| Hypervisor 宿主机 | <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> 节点 | **一套节点同时运行两者** |
+| Hypervisor 管理控制台 | 容器工具 | **底层统一平台**。<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 运行虚拟机，Rancher Prime 指挥集群与容器 |
+| SAN 存储阵列 | <span id="assignment.2.9" lang="nolang" no>CSI</span> 卷 | **<span id="assignment.2.8" lang="nolang" no>Longhorn</span> 同时服务虚拟机和 Pod** |
 
-That last row is where you start. Every VM disk, every container's persistent volume, all of it rides on the same distributed storage fabric, and not every workload deserves the same price tag.
+最后一行正是你的起点。每个虚拟机磁盘、每个容器的持久卷，全部都承载在同一个分布式存储架构之上，而并非所有工作负载都需要相同的成本标价。
 
-<div class="missionbox">
 
-## 🎯 Your Quest Objectives
 
-1. Inspect the physical node topology
-2. Prepare a dedicated workspace
-3. Understand how <span id="assignment.2.8" lang="nolang" no>Longhorn</span> replicates your data
-4. Build a cost-tier storage class for the development team
+## 🎯 你的任务目标
 
-</div>
+1. 检查物理节点拓扑
+2. 准备专用工作空间
+3. 了解 <span id="assignment.2.8" lang="nolang" no>Longhorn</span> 如何复制数据
+4. 为开发团队构建成本分层的存储类
 
-🔐 Login Credentials
+
+
+🔐 登录凭据
 ====================
 
-The **<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span>** UI and <span id="assignment.2.12" lang="nolang" no>**Rancher Prime**</span> UI use the same credentials.
-</span>
+**<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span>** UI 和 <span id="assignment.2.12" lang="nolang" no>**Rancher Prime**</span> UI 使用相同的凭据。</span>
 
 <span id="assignment.10" lang="nolang" no>Username</span>:
 
@@ -226,58 +215,52 @@ admin
 </div>
 
 
-<span id="assignment.15" lang="en" no>
-☁️ What is <span id="assignment.2.8" lang="nolang" no>Longhorn</span>?
+<span id="assignment.15" lang="zh" no>☁️ 什么是 <span id="assignment.2.8" lang="nolang" no>Longhorn</span>？
 ====================
 
-<b class="highlightcopy"><span id="assignment.2.8" lang="nolang" no>Longhorn</span></b> is the distributed storage system built into <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> that you can use. It pools the raw disks sitting on every node and turns them into one shared storage fabric.
+<span id="assignment.2.8" lang="nolang" no>Longhorn</span> 是内置于 <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 中可供您使用的分布式存储系统。它将位于每个节点上的原始磁盘进行池化，转化为统一的共享存储架构。
 
-By default every volume it creates is replicated across multiple nodes, so a disk failure or a node reboot never makes you lose the data. No SAN, no separate storage team, one system for VMs and containers alike.
+默认情况下，它创建的每个卷都会跨多个节点进行多副本复制，因此磁盘故障或节点重启绝不会导致数据丢失。无需 SAN，无需独立的存储团队，一套系统即可同时满足虚拟机和容器的需求。
 
-It is ready for you to use, but you are free to use any other <span id="assignment.2.9" lang="nolang" no>CSI</span> driver instead: no vendor lock-in.
+它已开箱即用，但您也可以自由换用任何其他 <span id="assignment.2.9" lang="nolang" no>CSI</span> 驱动程序：绝无供应商锁定。
 
 
-🖥️ Task 1: Inspect the physical node topology
+🖥️ 任务 1：检查物理节点拓扑
 =============================================
 
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter2_video1.gif"/>
-</div>
+
+  
 
 
-Go to the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.16" lang="en" no>, navigate to the left-hand menu, and click on **<span id="assignment.6.1" lang="nolang" no>Hosts</span>**.
 
-1. Click on the name of **one of the hosts** in the list
-2. Navigate around the UI and check the different options to understand better how things work. Observe how raw block devices are provisioned for virtual machine disks. Each disk you see here becomes part of the <span id="assignment.2.8" lang="nolang" no>Longhorn</span> distributed storage pool <span id="assignment.16.1" lang="en" hist="vertrex-bank">that will hold the bank's ledgers</span>.
-</span>
+前往</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.16" lang="zh" no>，导航至左侧菜单，并点击 **<span id="assignment.6.1" lang="nolang" no>Hosts</span>**。
+
+1. 点击列表中**其中一台主机**的名称
+2. 浏览界面并查看不同的选项，以更好地了解其运作方式。观察如何为虚拟机磁盘配置原始块设备。您在此处看到的每个磁盘都会成为 <span id="assignment.2.8" lang="nolang" no>Longhorn</span> 分布式存储池 <span id="assignment.16.1" lang="zh" hist="vertrex-bank">将用于存放银行账簿</span> 的一部分。</span>
 
 
 <div id="203" class="story">
-<span id="assignment.17" lang="en" hist="vertrex-bank">
-Banks grow, and so does this fabric. Running low on space is not a complex upgrade anymore. Rack a new node, add its raw disks to the pool, and <span id="assignment.2.8" lang="nolang" no>Longhorn</span> rebalances replicas across the expanded fabric automatically with no downtime, no data migration weekend. Storage capacity scales the same way compute does: incrementally, on demand.
-</span>
+<span id="assignment.17" lang="zh" hist="vertrex-bank">银行在扩张，该架构也是如此。存储空间不足不再意味着复杂的升级工程。只需上架一个新节点，将其裸盘加入存储池，<span id="assignment.2.8" lang="nolang" no>Longhorn</span> 就会在扩展后的架构中自动重新平衡副本，零停机时间，也无需占用周末进行数据迁移。存储容量的扩展方式与计算资源完全相同：按需、渐进式扩展。</span>
 </div>
 
 
-<span id="assignment.18" lang="en" no>
-🏗️ Task 2: Prepare a dedicated workspace
+<span id="assignment.18" lang="zh" no>🏗️ 任务 2：准备专用工作区
 ========================================
 
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter2_video2.gif"/>
-</div>
 
-The platform isolates workloads in **namespaces**, separate, governable workspaces on the same cluster.
+  
 
-In the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.19" lang="en" no>, select <span id="assignment.19.1" lang="nolang" no>**Namespaces**</span> from the left-hand menu. You will notice <b class="highlightcopy">prod</b> already sitting in the list. <span id="assignment.19.2" lang="en" hist="vertrex-bank">The platform team provisioned it before you arrived, and it is where the bank's production workloads will live.</span>
 
-Now create its counterpart for development:
+平台将工作负载隔离在**命名空间**中，即同一集群内独立、可治理的工作空间。
 
-1. Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>
-2. Set the <span id="assignment.19.4" lang="nolang" no>**Name**</span> to:
-</span>
+在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.19" lang="zh" no>，从左侧菜单中选择 <span id="assignment.19.1" lang="nolang" no>**Namespaces**</span>。您会注意到 prod 已经在列表中。<span id="assignment.19.2" lang="zh" hist="vertrex-bank">平台团队在你到来之前就已经完成了预配，这里将承载该银行的生产工作负载。</span>
+
+现在创建用于开发的对应项：
+
+1. 点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>
+2. 将 <span id="assignment.19.4" lang="nolang" no>**Name**</span> 设置为：</span>
 
 <div class="cred">
 
@@ -287,9 +270,7 @@ dev
 
 </div>
 
-<span id="assignment.20" lang="en" no>
-3. Set the <span id="assignment.20.1" lang="nolang" no>**Description**</span> to:
-</span>
+<span id="assignment.20" lang="zh" no>3. 将 <span id="assignment.20.1" lang="nolang" no>**Description**</span> 设置为：</span>
 
 <div class="cred">
 
@@ -300,71 +281,65 @@ VMs from dev
 </div>
 
 
-<span id="assignment.21" lang="en" no>
-4. Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>
+<span id="assignment.21" lang="zh" no>4. 点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>
 
-The developers' workspace now stands ready; in the future we can assign quotas, policies, and access controls to it.
+开发人员的工作空间现已准备就绪；将来我们可以为其分配配额、策略和访问控制。
 
-💾 Task 3: Understand how <span id="assignment.2.8" lang="nolang" no>Longhorn</span> replicates your data
+💾 任务 3：了解 <span id="assignment.2.8" lang="nolang" no>Longhorn</span> 如何复制您的数据
 ========================================================
 
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter2_video3.gif"/>
-</div>
 
-Let's look at *how* the storage backend stays healthy. Every disk <b class="virt"><span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span></b> hands to a VM or a pod is a **<span id="assignment.2.8" lang="nolang" no>Longhorn</span> volume**, and every <span id="assignment.2.8" lang="nolang" no>Longhorn</span> volume is created from a <span id="assignment.21.1" lang="nolang" no>**StorageClass**</span>: a policy that decides, among other things, how many copies of your data exist at any given time.
+  
 
-In the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.22" lang="en" no>, go to <span id="assignment.22.1" lang="nolang" no>**Advanced > Storage Classes**</span> and click on <b class="highlightcopy">harvester-longhorn</b>.
 
-Note the <span id="assignment.22.2" lang="nolang" no>**Number Of Replicas**</span> field: it is set to **3**. Every volume created from this class gets three full copies, spread across three different nodes.
-</span>
+让我们看看存储后端是*如何*保持健康状态的。<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 提供给虚拟机或 Pod 的每个磁盘都是一个 **<span id="assignment.2.8" lang="nolang" no>Longhorn</span> 卷**，并且每个 <span id="assignment.2.8" lang="nolang" no>Longhorn</span> 卷都是通过一个 <span id="assignment.21.1" lang="nolang" no>**StorageClass**</span> 创建的：该策略决定了（除其他事项外）在任何给定时间您的数据存在多少个副本。
+
+在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.22" lang="zh" no>，前往 <span id="assignment.22.1" lang="nolang" no>**Advanced > Storage Classes**</span> 并点击 harvester-longhorn。
+
+请注意 <span id="assignment.22.2" lang="nolang" no>**Number Of Replicas**</span> 字段：它被设置为 **3**。从该类创建的每个卷都会获得三个完整副本，分布在三个不同的节点上。</span>
 
 <div id="204" class="story">
-<span id="assignment.23" lang="en" hist="vertrex-bank">
-That is exactly right for the transaction ledgers — lose a node, even lose a disk mid-write, and the data survives untouched.
-</span>
+<span id="assignment.23" lang="zh" hist="vertrex-bank">交易账本正是如此——损失一个节点，甚至在写入中途损坏一块磁盘，数据依然完好无损。</span>
 </div>
 
-<span id="assignment.24" lang="en" no>
-Let's look under the hood and see how <span id="assignment.2.8" lang="nolang" no>Longhorn</span> stores the data:
+<span id="assignment.24" lang="zh" no>让我们深入底层，看看 <span id="assignment.2.8" lang="nolang" no>Longhorn</span> 是如何存储数据的：
 
-1. Go to the </span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.25" lang="en" no> and SSH into one of the <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> hosts:
+1. 前往</span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.25" lang="zh" no>并通过 SSH 登录到其中一台 <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 主机：
 ```bash,run
 rodeo ssh harvester1
 ```
-2. Check the <span id="assignment.2.8" lang="nolang" no>Longhorn</span> folder on the <span id="assignment.25.1" lang="nolang" no>harvester1</span> node: you will see some folders and files:
+2. 检查 <span id="assignment.25.1" lang="nolang" no>harvester1</span> 节点上的 <span id="assignment.2.8" lang="nolang" no>Longhorn</span> 文件夹：你将看到一些文件夹和文件：
 ```bash,run
 ls /var/lib/harvester/defaultdisk
 ```
-3. Inside the replicas folder, find one folder per volume replica this node holds:
+3. 在 replicas 文件夹内，该节点持有的每个卷副本都有一个对应的文件夹：
 ```bash,wrap,run
 ls /var/lib/harvester/defaultdisk/replicas/
 ```
-4. Leave the host by typing exit:
+4. 输入 exit 退出主机：
 ```bash,run
 exit
 ```
 
 > [!NOTE]
-> Three replicas means three times the disk footprint. That is the correct trade for production money. It is wasteful for a developer's disposable test VM that gets deleted by Friday. Replica count is a **policy**, not a law of physics, and policies can be tuned per workload.
+> 三个副本意味着三倍的磁盘占用空间。对于生产环境的花费来说，这是合理的权衡。但对于开发人员在周五就会删除的一次性测试虚拟机而言，这是一种浪费。副本数量是一项**策略**，而不是不可改变的物理定律，策略可以按工作负载进行调整。
 
-🧅 Task 4: Build a cost-tier storage class for the development team
+🧅 任务 4：为开发团队构建成本层级的存储类
 =====================================================================
 
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter2_video4.gif"/>
-</div>
+
+  
 
 
-The development team does not need production-grade replication for their sandboxes, they need cheap, fast iteration. <span id="assignment.25.2" lang="en" hist="vertrex-bank">You will give them their own storage tier, priced for what it actually is: disposable.</span>
 
-In the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.26" lang="en" no>, under <span id="assignment.22.1" lang="nolang" no>**Advanced > Storage Classes**</span>:
+开发团队的沙箱不需要生产级别的复制机制，他们需要的是廉价、快速的迭代。<span id="assignment.25.2" lang="zh" hist="vertrex-bank">你将为他们提供专属的存储层，并按其本质来定价：用完即弃。</span>
 
-1. Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>
-2. Set the <span id="assignment.19.4" lang="nolang" no>**Name**</span> to:
-</span>
+在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.26" lang="zh" no>，在 <span id="assignment.22.1" lang="nolang" no>**Advanced > Storage Classes**</span> 下：
+
+1. 点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>
+2. 将 <span id="assignment.19.4" lang="nolang" no>**Name**</span> 设置为：</span>
 
 <div class="cred">
 
@@ -391,7 +366,7 @@ harvester-longhorn-1rep
 
 5. Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>
 
-Two StorageClasses sit side by side in the list: `harvester-longhorn` (3 replicas, production) and <b class="highlightcopy">harvester-longhorn-1rep</b> (1 replica for dev sandboxes, at a third of the disk cost). <span id="assignment.29" lang="en" hist="vertrex-bank">The dev team will reach for this tier every time they spin up a disposable VM in the chapters ahead.</span>
+Two StorageClasses sit side by side in the list: `harvester-longhorn` (3 replicas, production) and <b class="highlightcopy">harvester-longhorn-1rep</b> (1 replica for dev sandboxes, at a third of the disk cost). <span id="assignment.29" lang="zh" hist="vertrex-bank">在接下来的章节中，开发团队每次启动一次性虚拟机时都会选用这一层级。</span>
 
 > [!NOTE]
 > One replica means **zero redundancy**, lose that single node and the volume is gone. That is an acceptable risk for a sandbox nobody depends on overnight, and a very deliberate trade-off you are making on the record, not an accident. Storage classes can also encode disk tags to steer workloads to specific hardware, production on fast NVMe, development on cheaper spindles.
@@ -404,45 +379,37 @@ Two StorageClasses sit side by side in the list: `harvester-longhorn` (3 replica
 </div>
 
 
-New to <span id="assignment.2.2" lang="nolang" no>Kubernetes</span>? **Skip ahead freely.** If you are curious, everything you just did in the UI is also visible through the <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> API, open the </span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.30" lang="en" no>:
-
-
-- **See your UI storage classes as API objects**: the workspace and both storage tiers:
+New to <span id="assignment.2.2" lang="nolang" no>Kubernetes</span>? **Skip ahead freely.** If you are curious, everything you just did in the UI is also visible through the <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> API, open the </span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.30" lang="zh" no>- **将 UI 存储类视为 API 对象**：工作区以及两个存储层：
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get namespace dev -o wide; kubectl --kubeconfig .rodeo/harvester-kubeconfig get storageclasses;
 ```
 
-- **Label the new workspace** so future automation can target it easily:
+- **为新工作区打上标签**，以便未来的自动化流程轻松定位它：
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig label namespace dev stage=dev
 ```
 
-💼 Why does this matter?
+💼 为什么这很重要？
 ==============================================
 
-- **The silos disappear.** VMs and containers share nodes, storage, and one operations team. The datacenter's "temperature divide" is gone.
-- **No retraining cliff.** The container team's <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> skills now manage the VM estate too; the VM team gets a familiar point-and-click UI backed by <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> API.
-- **Namespaces bring governance.** Financial workloads live in `prod` with their own quotas, policies, and access controls. Auditors will love it.
-- **Storage has a price list now.** Replication is a dial, not a default. Production data gets three copies because it must; disposable sandboxes get one because they should not cost more than they need to.
-</span>
+- **孤岛彻底消除。** 虚拟机和容器共享节点、存储以及同一支运维团队。数据中心内部的“冷热鸿沟”不复存在。
+- **无需面临陡峭的再培训门槛。** 容器团队掌握的 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> 技能现在同样可以管理虚拟机资产；而虚拟机团队则可以使用由 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> API 支撑的、熟悉的图形化点击界面。
+- **命名空间带来治理能力。** 金融工作负载运行在独立的 `prod` 中，拥有专属的配额、策略和访问控制。审计人员定会对此青睐有加。
+- **存储现在有了明确的成本考量。** 副本数是一个可调节的选项，而非固定不变的默认配置。生产数据保留三份是因为必须确保可靠；一次性沙箱环境只保留一份，因为它们本就不该产生超出预期的成本。</span>
 
 <div id="202" class="story">
 
-<span id="assignment.31" lang="en" hist="vertrex-bank">
-Sarah watches over your shoulder as the new workspace and the two storage tiers appear on the dashboard, one after another. A faint smile breaks across her face. *"The foundation is solid. Let's get to work."*
-</span>
+<span id="assignment.31" lang="zh" hist="vertrex-bank">莎拉从你肩头旁看着新的工作区和两个存储层相继出现在仪表盘上。她的脸上浮现出一抹淡淡的微笑。*“基础很扎实。我们开始工作吧。”*</span>
 
 </div>
 
-<span id="assignment.32" lang="en" no>
-Click <span id="assignment.32.1" lang="nolang" no>**Check**</span> to continue. ⚡
+<span id="assignment.32" lang="zh" no>点击 <span id="assignment.32.1" lang="nolang" no>**Check**</span> 继续。⚡
 
 
-📚 More information
-===================
-</span>
+📚 更多信息
+===================</span>
 
 - [<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span>: Overview](https://documentation.suse.com/cloudnative/virtualization/latest/en/introduction/overview.html)
 - [Storage: Overview](https://documentation.suse.com/cloudnative/virtualization/latest/en/storage/overview.html)

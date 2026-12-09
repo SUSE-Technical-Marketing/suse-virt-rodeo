@@ -2,10 +2,8 @@
 slug: the-stampede-automation
 id: euwnv5ojhvfl
 type: challenge
-title: "<span id="assignment.138" lang="en" no>\U0001F920 Chapter 7: The Stampede</span>"
-teaser: <span id="assignment.139" lang="en" hist="vertrex-bank">The markets are in freefall and the quants need the calculation fleet scaled
-  from three nodes to five, now. Forge a golden VM template and stamp out identical
-  machines on demand.</span>
+title: "<span id="assignment.138" lang="zh" no>🤠 第七章：兽群狂奔</span>"
+teaser: <span id="assignment.139" lang="zh" hist="vertrex-bank">市场正在暴跌，量化团队需要立刻将计算集群从三个节点扩容至五个。打造一个黄金虚拟机模板，并按需快速复制出完全相同的机器。</span>
 tabs:
 - id: xxc2ymjtxzih
   title: SUSE Virtualization UI
@@ -28,11 +26,8 @@ difficulty: intermediate
 timelimit: 3000
 enhanced_loading: null
 ---
-<span id="assignment.140" lang="en" no>
-
-🤠 Chapter 7: The Stampede
-===========================
-</span>
+<span id="assignment.140" lang="zh" no>🤠 第七章：惊群
+===========================</span>
 <style type="text/css">
   * {
     font-family: suse;
@@ -140,35 +135,32 @@ enhanced_loading: null
 
 <div id="701" class="story">
 
-<span id="assignment.141" lang="en" hist="vertrex-bank">
-A sudden, aggressive shift in global interest rates sends the financial markets into a chaotic frenzy. <b class="bank">Vertex Trust Bank</b>'s risk analysis algorithms are screaming for more compute capacity to process the incoming flood of volatile market data.
+<span id="assignment.141" lang="zh" hist="vertrex-bank">全球利率骤然且剧烈的变动，让整个金融市场陷入一片极度的混乱与狂暴之中。Vertex Trust 银行的风险分析算法正在疯狂告警，极度渴求更多算力来处理如潮水般涌入的高波动市场数据。
 
-*"One calculation engine is not enough anymore!"* the **Head of Quant** shouts across the room, waving a printed report. *"I need a fleet of <span class="danger">five identical engines immediately</span>, or we fly blind into this market crash!"*
+*“一台计算引擎已经不够用了！”***量化主管**挥舞着一份打印报告，隔着办公室大声喊道。*“我马上需要五台完全相同的引擎，否则在这场市场崩溃面前我们就是在盲飞！”*
 
-Building five machines by hand, one screen at a time, invites exactly what you cannot afford right now: a mistyped memory size here, a forgotten network there. Configuration drift under pressure — and right now, human error costs millions of dollars **per second**.
+手动一台接一台、一个界面接一个界面地配置五台机器，只会招致你眼下最无法承受的后果：这里输错一个内存大小，那里遗漏一项网络设置。压力之下的配置漂移——而此时此刻，人为失误**每秒**都会造成数百万美元的损失。
 
-You crack your knuckles. What the bank needs is a **golden blueprint**: define the perfect machine once, then stamp out identical copies on demand.
-</span>
+你活动了一下指关节，发出咔咔的响声。银行现在需要的是一份**黄金蓝图**：只需一次性定义出完美的机器配置，随后即可按需批量复刻出完全相同的副本。</span>
 
 </div>
 
-<span id="assignment.142" lang="en" no><b class="virt"><span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span></b> has exactly that: **VM Templates**. A template captures CPU, memory, disks, networks, and cloud-init in a single versioned object. Combined with **multi-instance creation**, one blueprint becomes an entire fleet in a single click.
+<span id="assignment.142" lang="zh" no><span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 恰好具备这一功能：**虚拟机模板**。模板将 CPU、内存、磁盘、网络和 cloud-init 整合至单个版本化对象中。结合**多实例创建**，只需一次点击，一份蓝图即可化身为整个机群。
 
-<div class="missionbox">
 
-## 🎯 Your Quest Objectives
 
-1. Forge the golden template
-2. Scale the fleet under pressure
-3. Stand the fleet down
+## 🎯 你的任务目标
 
-</div>
+1. 打造黄金模板
+2. 在高压下扩展机群
+3. 关停机群
 
-🔐 Login Credentials
+
+
+🔐 登录凭据
 ====================
 
-The <span id="assignment.69.1" lang="nolang" no>**SUSE Virtualization**</span> UI and **Rancher Prime** UI use the same credentials.
-</span>
+<span id="assignment.69.1" lang="nolang" no>**SUSE Virtualization**</span> UI 与 **Rancher Prime** UI 使用相同的登录凭据。</span>
 
 <span id="assignment.70" lang="nolang" no>Username:</span>
 
@@ -192,19 +184,18 @@ admin
 
 
 
-<span id="assignment.143" lang="en" no>📜 Task 1: Forge the golden template
+<span id="assignment.143" lang="zh" no>📜 任务 1：打造黄金模板
 ====================================
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter7-prod-vm-template.gif"/>
-</div>
 
-You need a template that speeds up the deployment of virtual machines and standardizes them.
-In </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.144" lang="en" no> navigate to <span id="assignment.144.1" lang="nolang" no>**Advanced > Templates**</span> and click <span id="assignment.19.3" lang="nolang" no>**Create**</span>, then fill in the following details:
+  
 
-- <span id="assignment.39.3" lang="nolang" no>**Namespace**</span>: <b class="highlightcopy">prod</b>
-- <span id="assignment.144.2" lang="nolang" no>**Template Name**</span>:
-</span>
+
+您需要一个能够加快虚拟机部署并使其标准化的模板。
+在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.144" lang="zh" no>导航至 <span id="assignment.144.1" lang="nolang" no>**Advanced > Templates**</span> 并点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>，然后填写以下详细信息：
+
+- <span id="assignment.39.3" lang="nolang" no>**Namespace**</span>：prod
+- <span id="assignment.144.2" lang="nolang" no>**Template Name**</span>：</span>
 
 <div class="cred">
 
@@ -214,34 +205,32 @@ prod-basic
 
 </div>
 
-<span id="assignment.145" lang="en" no>
-We need to minimize resource usage, and all the VMs should be reachable using the production SSH key, which is securely guarded.
+<span id="assignment.145" lang="zh" no>我们需要最大程度减少资源使用，并且所有虚拟机都应该能通过妥善保管的生产环境 SSH 密钥进行访问。
 
-- Basics:
-  - <span id="assignment.42.1" lang="nolang" no>**CPU**</span>: <b class="highlightcopy">1</b>
-  - <span id="assignment.145.1" lang="nolang" no>**Memory**</span>: <b class="highlightcopy">1</b>
-  - <span id="assignment.45.1" lang="nolang" no>**SSHKey**</span>: <b class="highlightcopy">prod/default</b>
+- 基础配置：
+  - <span id="assignment.42.1" lang="nolang" no>**CPU**</span>: 1
+  - <span id="assignment.145.1" lang="nolang" no>**Memory**</span>: 1
+  - <span id="assignment.45.1" lang="nolang" no>**SSHKey**</span>: prod/default
 
-Our default base OS is SLES 16.
+我们的默认基础操作系统是 SLES 16。
 
 - <span id="assignment.6.4" lang="nolang" no>Volumes</span>:
-  - <span id="assignment.45.2" lang="nolang" no>**Image**</span>: <b class="highlightcopy">official-images/SLES-16.0-Minimal-VM.x86_64-Cloud-GM.qcow2</b>
-  - <span id="assignment.45.3" lang="nolang" no>**Size**</span>: <b class="highlightcopy">5</b>
+  - <span id="assignment.45.2" lang="nolang" no>**Image**</span>: official-images/SLES-16.0-Minimal-VM.x86_64-Cloud-GM.qcow2
+  - <span id="assignment.45.3" lang="nolang" no>**Size**</span>: 5
 
-We want production servers to offer their services on the production service network.
+我们希望生产服务器在生产服务网络上提供其服务。
 
 - <span id="assignment.49.1" lang="nolang" no>Networks</span>:
-  - <span id="assignment.49.2" lang="nolang" no>**Network**</span>: <b class="highlightcopy">prod/service</b>
+  - <span id="assignment.49.2" lang="nolang" no>**Network**</span>: prod/service
 
-All production VMs should run only on production-ready hosts.
+所有生产虚拟机都应仅在生产就绪的主机上运行。
 
 - <span id="assignment.51.1" lang="nolang" no>Node Scheduling</span>:
-  1. Select <span id="assignment.51.5" lang="nolang" no>**Run virtual machine on node(s) matching scheduling rules**</span>
-  2. Click <span id="assignment.51.6" lang="nolang" no>**Add Node Selector**</span>, then <span id="assignment.51.7" lang="nolang" no>**Add Rule**</span>:
+  1. 选择 <span id="assignment.51.5" lang="nolang" no>**Run virtual machine on node(s) matching scheduling rules**</span>
+  2. 点击 <span id="assignment.51.6" lang="nolang" no>**Add Node Selector**</span>，然后点击 <span id="assignment.51.7" lang="nolang" no>**Add Rule**</span>：
 
 
-- <span id="assignment.51.8" lang="nolang" no>**Key**</span>:
-</span>
+- <span id="assignment.51.8" lang="nolang" no>**Key**</span>:</span>
 
 <div class="cred">
 
@@ -251,9 +240,7 @@ stage
 
 </div>
 
-<span id="assignment.52" lang="en" no>
-- **Value**:
-</span>
+<span id="assignment.52" lang="zh" no>- **值**：</span>
 
 <div class="cred">
 
@@ -264,15 +251,13 @@ prod
 </div>
 
 
-<span id="assignment.146" lang="en" no>
-We want the VMs to be properly labeled:
+<span id="assignment.146" lang="zh" no>我们希望虚拟机被正确标记：
 
 - <span id="assignment.53.1" lang="nolang" no>Labels</span>:
-  - Click <span id="assignment.53.3" lang="nolang" no>**Add Label**</span>:
+  - 点击 <span id="assignment.53.3" lang="nolang" no>**Add Label**</span>:
 
 
-- <span id="assignment.51.8" lang="nolang" no>**Key**</span>:
-</span>
+- <span id="assignment.51.8" lang="nolang" no>**Key**</span>:</span>
 <div class="cred">
 
 ```txt
@@ -281,9 +266,7 @@ stage
 
 </div>
 
-<span id="assignment.52" lang="en" no>
-- **Value**:
-</span>
+<span id="assignment.52" lang="zh" no>- **值**：</span>
 <div class="cred">
 
 ```txt
@@ -293,36 +276,34 @@ prod
 </div>
 
 
-<span id="assignment.147" lang="en" no>
-Finally, we want all production machines standardized on a set of packages and settings:
+<span id="assignment.147" lang="zh" no>最后，我们希望所有生产机器在一套软件包和设置上实现标准化：
 
 - <span id="assignment.54.1" lang="nolang" no>Advanced Options</span>:
-  - <span id="assignment.54.4" lang="nolang" no>**User Data Template**</span>: <b class="highlightcopy">prod/prod</b>
+  - <span id="assignment.54.4" lang="nolang" no>**User Data Template**</span>: prod/prod
 
-To finalize, click <span id="assignment.19.3" lang="nolang" no>**Create**</span>.
+若要完成，请点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>。
 
-Can you imagine filling in all these details every time? People would give up, and the environment would fill up with inconsistency, and inconsistency makes further automation even more difficult.
+你能想象每次都要填写所有这些详细信息吗？大家都会放弃，环境中也会充斥着不一致性，而不一致性会让进一步的自动化变得更加困难。
 
 
 > [!NOTE]
-> Templates are **versioned**. If you later edit the template, a new version is created while machines built from older versions keep their lineage: a full audit trail of what was deployed from which blueprint, which your regulators will appreciate.
+> 模板支持**版本控制**。如果您之后编辑模板，系统会创建一个新版本，而基于旧版本构建的机器仍会保留其溯源关系：提供一份完整的审计追踪，记录从哪个蓝图部署了什么内容，您的监管机构会对此非常看重。
 
 
-📈 Task 2: Scale the fleet under pressure
+📈 任务 2：在压力下扩展机群
 =========================================
 
-Because the template already exists, deploying multiple servers takes just a few clicks.
+由于模板已经存在，只需点击几下即可部署多台服务器。
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter7-fleet-vms.gif"/>
-</div>
 
-In </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.148" lang="en" no> go to **<span id="assignment.6.2" lang="nolang" no>Virtual Machines</span>** and click <span id="assignment.19.3" lang="nolang" no>**Create**</span>, then fill in the following details:
+  
 
-1. Select <span id="assignment.148.1" lang="nolang" no>**Multiple Instance**</span>
-2. Set the <span id="assignment.39.3" lang="nolang" no>**Namespace**</span> to <b class="highlightcopy">prod</b>
-3. Set the <span id="assignment.148.2" lang="nolang" no>**Name Prefix**</span> to:
-</span>
+
+在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.148" lang="zh" no>前往 **<span id="assignment.6.2" lang="nolang" no>Virtual Machines</span>** 并点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>，然后填写以下详细信息：
+
+1. 选择 <span id="assignment.148.1" lang="nolang" no>**Multiple Instance**</span>
+2. 将 <span id="assignment.39.3" lang="nolang" no>**Namespace**</span> 设置为 prod
+3. 将 <span id="assignment.148.2" lang="nolang" no>**Name Prefix**</span> 设置为：</span>
 
 <div class="cred">
 
@@ -333,74 +314,60 @@ appcluster
 </div>
 
 
-<span id="assignment.149" lang="en" no>
-4. Set the <span id="assignment.149.1" lang="nolang" no>**Count**</span> to <b class="highlightcopy">2</b>
-5. Tick <span id="assignment.149.2" lang="nolang" no>**Use VM Template**</span> and set the <span id="assignment.149.3" lang="nolang" no>**Template**</span> to <b class="highlightcopy">prod/prod-basic</b>
-6. Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>
-</span>
+<span id="assignment.149" lang="zh" no>4. 将 <span id="assignment.149.1" lang="nolang" no>**Count**</span> 设置为 2
+5. 勾选 <span id="assignment.149.2" lang="nolang" no>**Use VM Template**</span> 并将 <span id="assignment.149.3" lang="nolang" no>**Template**</span> 设置为 prod/prod-basic
+6. 点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span></span>
 
 
 
 
 <div id="702" class="story">
 
-<span id="assignment.150" lang="en" hist="vertrex-bank">
-The risk analysis team begins feeding data into the expanded fleet, stabilizing the bank's market position just in time.
-</span>
+<span id="assignment.150" lang="zh" hist="vertrex-bank">风险分析团队开始将数据输入扩充后的机群，及时稳定了该银行的市场地位。</span>
 
 </div>
 
 
-<span id="assignment.151" lang="en" no>🧹 Task 3: Stand the fleet down
-===============================
-</span>
+<span id="assignment.151" lang="zh" no>🧹 任务 3：解除舰队戒备
+===============================</span>
 
 <div id="703" class="story">
 
-<span id="assignment.152" lang="en" hist="vertrex-bank">
-The market surge subsides. The virtual machines sit idle, waiting for the next wave — but will it come today? Tomorrow? Next month? For these noble servers, waiting is more painful than doing all the number crunching.
-</span>
+<span id="assignment.152" lang="zh" hist="vertrex-bank">市场热潮逐渐平息。虚拟机陷入闲置，等待着下一波浪潮——但它会在今天到来吗？明天？还是下个月？对于这些高贵的服务器来说，等待比进行繁重的数据运算更为痛苦。</span>
 
 </div>
 
-<span id="assignment.153" lang="en" no>
-You no longer need so many virtual machines, delete them all at once (don't worry if they are still starting).
+<span id="assignment.153" lang="zh" no>您不再需要这么多虚拟机了，请一次性将它们全部删除（即使它们仍在启动也不用担心）。
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter7-fleet-vms-delete.gif"/>
-</div>
+  
 
+在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.154" lang="zh" no>导航至 <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span> 部分：
 
-In </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.154" lang="en" no> navigate to the <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span> section:
-
-1. Tick the <span id="assignment.154.1" lang="nolang" no>**checkboxes**</span> next to all the new virtual machines you created
-2. Click <span id="assignment.137.2" lang="nolang" no>**Delete**</span>, tick <span id="assignment.154.2" lang="nolang" no>**Delete All**</span>, and click <span id="assignment.154.3" lang="nolang" no>**Delete**
-</span>
-</span>
+1. 勾选您创建的所有新虚拟机旁边的 <span id="assignment.154.1" lang="nolang" no>**checkboxes**</span>
+2. 点击 <span id="assignment.137.2" lang="nolang" no>**Delete**</span>，勾选 <span id="assignment.154.2" lang="nolang" no>**Delete All**</span>，然后点击 <span id="assignment.154.3" lang="nolang" no>**Delete**
+</span></span>
 
 <div id="704" class="story">
 
-<span id="assignment.155" lang="en" hist="vertrex-bank">
-The suffering of these noble virtual machines has stopped. You see the flames, my child? Now they rest in Valhalla.
-</span>
+<span id="assignment.155" lang="zh" hist="vertrex-bank">这些高贵的虚拟机的苦难已经终结。你看到那烈火了吗，我的孩子？现在它们在英灵殿安息了。</span>
 
 </div>
 
 
 
 
-<span id="assignment.156" lang="en" no>🏋️ Bonus Drills: for the command-line curious (optional)
+<span id="assignment.156" lang="zh" no>🏋️ 附加练习：面向对命令行感兴趣的人（可选）
 ==========================================================
 
-New to <span id="assignment.2.2" lang="nolang" no>Kubernetes</span>? **Skip ahead freely.** Otherwise, prove in the </span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.157" lang="en" no> that the UI, the fleet, and the API all agree:
+刚接触 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span>？**请随意跳过。**否则，请在</span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.157" lang="zh" no>，UI、主机群和 API 都保持一致：
 
-- **Inspect the template as an API object**: templates and their versions are resources too:
+- **将模板作为 API 对象进行检查**：模板及其版本也是资源：
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get virtualmachinetemplates,virtualmachinetemplateversions -n prod
 ```
 
-- **Retrieve the template definition in yaml format**:
+- **以 yaml 格式获取模板定义**：
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get virtualmachinetemplates -n prod prod-basic -o yaml > template_prod-basic.yaml
@@ -408,7 +375,7 @@ template_version_name=`kubectl --kubeconfig .rodeo/harvester-kubeconfig get virt
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get -n prod ${template_version_name} -o yaml >> template_prod-basic.yaml
 ```
 
-You can examine the file `template_prod-basic.yaml`:
+您可以查看文件 `template_prod-basic.yaml`：
 
 
 ```bash,wrap,run
@@ -416,22 +383,21 @@ less template_prod-basic.yaml
 ```
 
 
-It contains a definition similar to the one you used to create the template in Task 1.
+它包含的定义与您在任务 1 中用于创建模板的定义类似。
 
 
 
-💼 Why does this matter?
+💼 为什么这很重要？
 ==============================================
 
-- **Elasticity on owned hardware.** <span id="assignment.157.1" lang="en" hist="vertrex-bank">Cloud-style scale-out (and scale-in) on the bank's own datacenter: no data residency questions, no egress bills.</span>
-- **Human error is engineered out.** Machines come from a versioned golden blueprint, not from memory and muscle: configuration drift cannot happen at 2 AM.
-- **Full lifecycle economics.** Decommissioning is a checkbox and a click, so temporary capacity never becomes permanent cost, the exact opposite of the old <span id="ch1.intro1.1" lang="nolang" no>hypervisor</span> sprawl.
+- **自有硬件上的弹性。** <span id="assignment.157.1" lang="zh" hist="vertrex-bank">在银行自有数据中心实现云式横向扩展（与缩容）：无数据驻留问题，无出站流量账单。</span>
+- **从工程层面消除人为错误。** 机器源自带有版本控制的黄金蓝图，而非凭记忆和肌肉反应：配置漂移绝不会在凌晨 2 点发生。
+- **全生命周期经济性。** 资源下线只需勾选并点击一下，因此临时容量绝不会变成永久成本，这与以往的 <span id="ch1.intro1.1" lang="nolang" no>hypervisor</span> 无序蔓延截然相反。
 
-Click <span id="assignment.32.1" lang="nolang" no>**Check**</span> to continue. ⚔️
+点击 <span id="assignment.32.1" lang="nolang" no>**Check**</span> 继续。⚔️
 
-📚 More information
-===================
-</span>
+📚 更多信息
+===================</span>
 
 - [<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span>: Overview](https://documentation.suse.com/cloudnative/virtualization/latest/en/introduction/overview.html)
 - [Creating <span id="assignment.6.2" lang="nolang" no>Virtual Machines</span>](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/create-vm.html)

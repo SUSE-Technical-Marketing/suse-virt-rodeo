@@ -2,10 +2,8 @@
 slug: the-rising-tide-live-migration
 id: xjv2r0tfyztq
 type: challenge
-title: "<span id="assignment.65" lang="en" hist="vertrex-bank">\U0001F30A Chapter 4: The Rising Tide</span>"
-teaser: <span id="assignment.66" lang="en" hist="vertrex-bank">A coolant leak is flooding the rack hosting the Payment Gateway. Execute a
-  zero-downtime live migration before the hardware shorts out, while transactions
-  keep flowing.</span>
+title: "<span id="assignment.65" lang="zh" hist="vertrex-bank">🌊 第四章：涨潮</span>"
+teaser: <span id="assignment.66" lang="zh" hist="vertrex-bank">冷却液泄漏正在淹没承载支付网关的机柜。在硬件短路之前执行零停机热迁移，同时保持交易持续进行。</span>
 tabs:
 - id: fpgxlmifoynn
   title: SUSE Virtualization UI
@@ -28,10 +26,8 @@ difficulty: intermediate
 timelimit: 2400
 enhanced_loading: null
 ---
-<span id="assignment.67" lang="en" hist="vertrex-bank">
-🌊 Chapter 4: The Rising Tide
-==============================
-</span>
+<span id="assignment.67" lang="zh" hist="vertrex-bank">🌊 第四章：涨潮
+==============================</span>
 <style type="text/css">
   * {
     font-family: suse;
@@ -140,39 +136,35 @@ enhanced_loading: null
 
 <div id="401" class="story">
 
-<span id="assignment.68" lang="en" hist="vertrex-bank">
-The adrenaline from the trading floor incident has barely faded from your system when a deep, metallic groan echoes through the datacenter walls. You and Sarah turn simultaneously toward **Rack 4**. A primary coolant valve has ruptured overhead, and a steady stream of chilled, chemically treated water is cascading directly onto the physical server chassis hosting the bank's primary **Payment Gateway**.
+<span id="assignment.68" lang="zh" hist="vertrex-bank">交易大厅突发事件带来的肾上腺素尚未从你的体内消退，数据中心的墙体间便回荡起一声低沉的金属呻吟。你和萨拉同时转头看向**4号机柜**。头顶上方的主冷却液阀门破裂了，一股经过化学处理的冰冷水流正源源不断地倾泻而下，直接浇在承载银行主**支付网关**的物理服务器机箱上。
 
-*"If that server shorts out, the gateway drops,"* Sarah says, genuine panic creeping into her voice as she watches the water pool. *"If the gateway drops, every single credit card transaction for <b class="bank">Vertex Trust Bank</b> fails. We will be facing <span class="danger">federal regulatory investigations</span> by morning."*
+*“如果那台服务器短路，网关就会瘫痪，”*萨拉看着地面的积水，声音中难掩真实的恐慌，*“如果网关瘫痪，顶点信托银行（Vertex Trust Bank）的每一笔信用卡交易都会失败。到了明天早上，我们将面临联邦监管机构的调查。”*
 
-*"We aren't going to let it drop,"* you reply, your fingers flying across your keyboard.
-</span>
+*“我们绝不会让它瘫痪，”*你回答道，十指在键盘上飞速敲击。</span>
 
 </div>
 
-<span id="assignment.69" lang="en" no>
-You cannot shut the machine down to move it; the transaction stream is too critical, processing thousands of requests a second. You must execute a **live migration**, moving a running VM, memory and all, to a different physical node with **zero downtime**.
+<span id="assignment.69" lang="zh" no>你无法通过关机来迁移该机器；交易流至关重要，每秒都在处理成千上万个请求。你必须执行**热迁移**，在**零停机时间**的前提下，将运行中的虚拟机连同内存及所有状态移动到另一台物理节点上。
 
-But first, to ensure maximum bandwidth is available for the emergency migration, you decide to suspend a nearby non-critical batch processing server.
+但在此之前，为了确保有最大带宽可用于紧急迁移，你决定暂停附近一台非关键的批处理服务器。
 
-<div class="missionbox">
 
-## 🎯 Your Quest Objectives
 
-1. Suspend non-critical workloads to free resources
-2. Establish a service heartbeat
-3. Execute the Live Migration
-4. Monitor the seamless transfer
-5. Resume normal operations
-6. Hand the damaged rack to the repair crew
+## 🎯 任务目标
 
-</div>
+1. 暂停非关键工作负载以释放资源
+2. 建立服务心跳
+3. 执行热迁移
+4. 监控无缝转移过程
+5. 恢复正常运行
+6. 将损坏的机架移交给维修团队
 
-🔐 Login Credentials
+
+
+🔐 登录凭据
 ====================
 
-The <span id="assignment.69.1" lang="nolang" no>**SUSE Virtualization**</span> UI and **Rancher Prime** UI use the same credentials.
-</span>
+<span id="assignment.69.1" lang="nolang" no>**SUSE Virtualization**</span> 界面与 **Rancher Prime** 界面使用相同的凭据。</span>
 
 <span id="assignment.70" lang="nolang" no>Username:</span>
 
@@ -196,19 +188,17 @@ admin
 
 
 
-<span id="assignment.72" lang="en" no>
-⏸️ Task 1: Suspend non-critical workloads to free resources
+<span id="assignment.72" lang="zh" no>⏸️ 任务 1：暂停非关键工作负载以释放资源
 ===========================================================
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter4_video1.gif"/>
-</div>
+
+  
 
 
-In the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.73" lang="en" no>, go to <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span>:
 
-1. Locate the virtual machine named:
-</span>
+在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.73" lang="zh" no>，转到 <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span>：
+
+1. 找到名为以下名称的虚拟机：</span>
 
 <div class="cred">
 
@@ -218,30 +208,27 @@ daily-batch-processor
 
 </div>
 
-<span id="assignment.74" lang="en" no>
-2. Click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> on the right side of its row
-3. Select <span id="assignment.74.1" lang="nolang" no>**Pause**</span> then click <span id="assignment.74.2" lang="nolang" no>**Apply**</span> after prompted to confirm.
-4. Wait for its state to change to <span id="assignment.74.3" lang="nolang" no>**Paused**</span>
+<span id="assignment.74" lang="zh" no>2. 点击其所在行右侧的 
+3. 选择 <span id="assignment.74.1" lang="nolang" no>**Pause**</span>，然后在提示确认后点击 <span id="assignment.74.2" lang="nolang" no>**Apply**</span>。
+4. 等待其状态变为 <span id="assignment.74.3" lang="nolang" no>**Paused**</span>
 
-This halts its CPU cycles, dedicating maximum hardware resources to your emergency operation.
+这将暂停其 CPU 周期，为您的紧急操作分配最大化的硬件资源。
 
 > [!NOTE]
-> This is not strictly necessary: we have already set up a dedicated network for live migration traffic. It is included here for educational purposes.
-</span>
+> 这并非绝对必要：我们已经为热迁移流量配置了专用网络。此处包含该内容仅用于教学目的。</span>
 
 
 
-<span id="assignment.75" lang="en" no>
-📡 Task 2: Establish a service heartbeat
+<span id="assignment.75" lang="zh" no>📡 任务 2：建立服务心跳
 ========================================
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter4_video2.gif"/>
-</div>
 
-Switch to the </span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.76" lang="en" no>. You need a continuous heartbeat monitor to prove the network connection remains unbroken during the evacuation.
+  
 
-Start the heartbeat monitor from <span id="assignment.76.1" lang="nolang" no><b class="highlightcopy">webserver-prod</b></span>:
+
+切换到</span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.76" lang="zh" no>. 您需要一个持续的心跳监控，以证明在疏散过程中网络连接保持不中断。
+
+从 <span id="assignment.76.1" lang="nolang" no><b class="highlightcopy">webserver-prod</b></span> 启动心跳监控：
 
 ```bash,run
 ssh -o StrictHostKeyChecking=accept-new  sles@[[ Instruqt-Var key="PAYMENT_GATEWAY_IP" hostname="kvm-host" ]] 'ping 192.168.122.1'
@@ -249,19 +236,16 @@ ssh -o StrictHostKeyChecking=accept-new  sles@[[ Instruqt-Var key="PAYMENT_GATEW
 ```
 
 > [!IMPORTANT]
-> Leave the ping running continuously in the terminal. **Do not stop it.** This scrolling stream of replies is your proof of zero downtime. Switch your focus back to the <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> UI.
-</span>
+> 让 ping 在终端中保持持续运行。**请勿停止。**不断滚动的回复信息流是实现零停机时间的证明。将焦点切回到 <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> UI。</span>
 
-<span id="assignment.77" lang="en" no>
-🚚 Task 3: Execute the Live Migration
+<span id="assignment.77" lang="zh" no>🚚 任务 3：执行热迁移
 =====================================
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter4_video3.gif"/>
-</div>
 
-In the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.78" lang="en" no>, go to **<span id="assignment.6.2" lang="nolang" no>Virtual Machines</span>** and locate the following instance:
-</span>
+  
+
+
+在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.78" lang="zh" no>，前往 **<span id="assignment.6.2" lang="nolang" no>Virtual Machines</span>** 并找到以下实例：</span>
 
 <div class="cred">
 
@@ -271,67 +255,56 @@ webserver-prod
 
 </div>
 
-<span id="assignment.79" lang="en" no>
-1. Read the <span id="assignment.79.1" lang="nolang" no>**Node**</span> column and **write down** which node the gateway is running on: you will want proof it moved
-2. Click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> on the far right side of its row
-3. Select <span id="assignment.79.2" lang="nolang" no>**Migrate**</span> from the context menu
-4. Choose a different, safe target node from the dropdown list
-5. Click <span id="assignment.74.2" lang="nolang" no>**Apply**</span>
+<span id="assignment.79" lang="zh" no>1. 查看 <span id="assignment.79.1" lang="nolang" no>**Node**</span> 列并**记下**网关运行在哪个节点上：您需要以此证明它确实发生了迁移
+2. 点击其所在行最右侧的 
+3. 从上下文菜单中选择 <span id="assignment.79.2" lang="nolang" no>**Migrate**</span>
+4. 从下拉列表中选择一个不同的、安全的目标节点
+5. 点击 <span id="assignment.74.2" lang="nolang" no>**Apply**</span>
 
-Behind the scenes, <span id="assignment.2.3" lang="nolang" no>KubeVirt</span> copies the VM's live memory pages to the target node over the network, tracking and re-copying any pages the busy gateway dirties mid-flight, until it can freeze, flip, and resume execution on the new node in a fraction of a second.
-</span>
+在后台，<span id="assignment.2.3" lang="nolang" no>KubeVirt</span> 会通过网络将虚拟机的实时内存页复制到目标节点，同时跟踪并重新复制繁忙网关在传输过程中修改的任何内存页，直到能够在零点几秒内完成冻结、切换并在新节点上恢复执行。</span>
 
-<span id="assignment.80" lang="en" no>
-👀 Task 4: Monitor the seamless transfer
+<span id="assignment.80" lang="zh" no>👀 任务 4：监控无缝传输
 ========================================
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter4_video4.gif"/>
-</div>
 
-Immediately switch back to the </span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.81" lang="en" no> tab and watch the ping sequence.
-</span>
+  
+
+
+立即切换回</span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.81" lang="zh" no>选项卡并观察 ping 序列。</span>
 
 <div id="402" class="story">
 
-<span id="assignment.82" lang="en" hist="vertrex-bank">
-You hold your breath as the <span id="ch1.intro1.1" lang="nolang" no>hypervisor</span> coordinates the massive memory transfer over the network. The pings continue scrolling down the screen, **completely uninterrupted**. The virtual machine seamlessly materializes on the new physical node just as sparks begin to fly from the water-damaged chassis in Rack 4.
-</span>
+<span id="assignment.82" lang="zh" hist="vertrex-bank">你屏住呼吸，看着 <span id="ch1.intro1.1" lang="nolang" no>hypervisor</span> 协调通过网络进行的海量内存传输。屏幕上的 Ping 响应持续向下滚动，**完全没有中断**。正当 4 号机柜中进水受损的机箱开始火花四溅时，虚拟机已在新的物理节点上无缝显现。</span>
 
 </div>
 
-<span id="assignment.83" lang="en" no>
-Press `Ctrl+C` to terminate the ping.
-</span>
+<span id="assignment.83" lang="zh" no>按 `Ctrl+C` 终止 ping。</span>
 
 <div id="403" class="story">
-<span id="assignment.84" lang="en" hist="vertrex-bank">You exhale sharply. The transaction flow survived.</span>
+<span id="assignment.84" lang="zh" hist="vertrex-bank">你猛地呼出一口气。交易流挺过来了。</span>
 </div>
 
 
-<span id="assignment.85" lang="en" no>
-Strictly speaking, there *is* a hand-over moment: once the memory copy converges, the VM freezes for one final instant while execution flips to the new node, a micro-interruption. On a properly sized infrastructure it passes completely unnoticed; even in this lab, which runs virtualization *inside* virtualization *inside* virtualization, the most you might have spotted is slightly higher latency times in the pings.
+<span id="assignment.85" lang="zh" no>严格来说，确实*存在*一个交接时刻：一旦内存复制收敛，在执行切换到新节点的最后那一瞬间，虚拟机会冻结片刻，即一次微中断。在规格合理的基础设施上，它完全不会被察觉；即便在这个运行着虚拟化*套*虚拟化*套*虚拟化的实验室里，你最多能察觉到的也只是 ping 延迟略微偏高。
 
-Back in the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.86" lang="en" no>, the <span id="assignment.79.1" lang="nolang" no>**Node**</span> column for <b class="highlightcopy">webserver-prod</b> now shows a **different node** than the one you wrote down. </span><span id="assignment.87" lang="en" hist="vertrex-bank">The gateway physically moved while its customers never noticed.</span>
+回到</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.86" lang="zh" no>，webserver-prod 的 <span id="assignment.79.1" lang="nolang" no>**Node**</span> 列现在显示了一个与您写下的**不同的节点**。</span><span id="assignment.87" lang="zh" hist="vertrex-bank">网关在物理上发生了迁移，而其客户却毫无察觉。</span>
 
 <div id="404" class="story">
-<span id="assignment.88" lang="en" hist="vertrex-bank">Now produce the evidence Sarah will forward to the regulators — the guest's uptime counter never reset, meaning the operating system never stopped running:</span>
+<span id="assignment.88" lang="zh" hist="vertrex-bank">现在提供莎拉将提交给监管机构的证据——客户机的运行时间计数器从未重置，这意味着操作系统从未停止运行：</span>
 </div>
 
 ```bash,wrap,run
 ssh -o StrictHostKeyChecking=accept-new  sles@[[ Instruqt-Var key="PAYMENT_GATEWAY_IP" hostname="kvm-host" ]] "hostname && uptime"
 ```
 
-<span id="assignment.89" lang="en" no>
-▶️ Task 5: Resume normal operations
+<span id="assignment.89" lang="zh" no>▶️ 任务 5：恢复正常运行
 ===================================
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter4_video5.gif"/>
-</div>
 
-Return to the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.90" lang="en" no>. Locate the virtual machine you paused earlier:
-</span>
+  
+
+
+返回到</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.90" lang="zh" no>. 找到您之前暂停的虚拟机：</span>
 
 <div class="cred">
 
@@ -341,95 +314,78 @@ daily-batch-processor
 
 </div>
 
-<span id="assignment.91" lang="en" no>
-1. Click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> on its row
-2. Select <span id="assignment.91.1" lang="nolang" no>**Unpause**</span> to allow the non-critical jobs to resume
+<span id="assignment.91" lang="zh" no>1. 点击其所在行上的 
+2. 选择 <span id="assignment.91.1" lang="nolang" no>**Unpause**</span> 以允许非关键作业恢复
 
-🛠️ Task 6: Hand the damaged rack to the repair crew
-====================================================
-
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter4_video6.gif"/>
-</div>
-
-</span>
+🛠️ 任务 6：将损坏的机架移交给维修人员
+====================================================</span>
 
 
 <div id="405" class="story">
-<span id="assignment.92" lang="en" hist="vertrex-bank">The gateway is safe — but the water-damaged node is still dripping, and smaller workloads may still be running on it. You are not going to migrate them one by one while a puddle spreads across the floor. Let the platform manage it.</span>
+<span id="assignment.92" lang="zh" hist="vertrex-bank">网关安然无恙——但进水的节点还在滴水，上面可能仍在运行着较小的工作负载。地上的积水正在蔓延，你总不可能去逐一迁移它们。交给平台来处理吧。</span>
 </div>
 
 
-<span id="assignment.93" lang="en" no>
-In the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.94" lang="en" no>, go to <span id="assignment.94.1" lang="nolang" no>**Hosts**</span>:
+<span id="assignment.93" lang="zh" no>在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.94" lang="zh" no>，前往 <span id="assignment.94.1" lang="nolang" no>**Hosts**</span>：
 
-1. Find the node that <b class="highlightcopy">webserver-prod</b> was running on **before** the migration, the one you wrote down.
-</span>
+1. 找到迁移**之前**运行 webserver-prod 的节点，即你记录下来的那个节点。</span>
 
-<i id="406" class="story"><span id="assignment.95" lang="en" hist="vertrex-bank">That is the water-damaged machine</span></i>
+<i id="406" class="story"><span id="assignment.95" lang="zh" hist="vertrex-bank">那是进水的机器。</span></i>
 
-<span id="assignment.96" lang="en" no>
-2. Click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> on its row and select <span id="assignment.96.1" lang="nolang" no>**Enable Maintenance Mode**</span>, then <span id="assignment.96.2" lang="nolang" no>confirm</span>
+<span id="assignment.96" lang="zh" no>2. 点击其所在行中的 ，选择 <span id="assignment.96.1" lang="nolang" no>**Enable Maintenance Mode**</span>，然后选择 <span id="assignment.96.2" lang="nolang" no>confirm</span>
 
-Now watch the **<span id="assignment.6.2" lang="nolang" no>Virtual Machines</span>** page: every VM still living on the damaged node live-migrates off it **automatically**. The platform picks healthy target nodes, moves the workloads one by one, and leaves the node empty. No spreadsheets, no manual target-picking, no forgotten VM.
+现在查看 **<span id="assignment.6.2" lang="nolang" no>Virtual Machines</span>** 页面：受损节点上存留的每个虚拟机都会**自动**热迁移出去。平台会挑选健康的目标节点，逐个迁移工作负载，最终清空该节点。无需电子表格，无需手动选择目标，也不会遗漏任何虚拟机。
 
 > [!NOTE]
-> This may take some time in this lab environment.
+> 在此实验环境中，这可能需要一些时间。
 
-Once the node shows <span id="assignment.96.3" lang="nolang" no>**Maintenance**</span> and its VM count reaches zero, the (virtual) repair crew swaps the (virtual) coolant valve. Bring the node back into service:
+一旦节点显示 <span id="assignment.96.3" lang="nolang" no>**Maintenance**</span> 且其虚拟机数量归零，（虚拟）维修人员便会更换（虚拟）冷却液阀门。接下来让该节点重新恢复服务：
 
-3. Click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> on its row again and select <span id="assignment.96.4" lang="nolang" no>**Uncordon**</span> and then <span id="assignment.96.5" lang="nolang" no>**Disable Maintenance Mode**</span>
+3. 再次点击其所在行中的 ，选择 <span id="assignment.96.4" lang="nolang" no>**Uncordon**</span>，然后选择 <span id="assignment.96.5" lang="nolang" no>**Disable Maintenance Mode**</span>
 
-The node rejoins the fabric, ready to accept workloads again.
+该节点重新加入 Fabric，准备好再次接收工作负载。
 
 > [!NOTE]
-> The same intelligence works in the other direction, too: every time a new VM is created, the scheduler places it on the least-loaded suitable node, keeping the cluster naturally balanced, no manual Tetris required. Between automatic placement on the way in and automatic evacuation on the way out, the humans only decide *what* should run; the platform decides *where*.
-</span>
+> 同样的智能机制在反向流程中也同样生效：每次创建新的虚拟机时，调度器都会将其放置在负载最低的合适节点上，使集群自然保持均衡，无需人工玩“俄罗斯方块”。在迁入时的自动放置与迁出时的自动撤离之间，人类只需决定运行*什么*，平台则负责决定在*哪里*运行。</span>
 
-<span id="assignment.97" lang="en" no>
-🏋️ Bonus Drills: the migration paper trail (optional, for the command-line curious)
+<span id="assignment.97" lang="zh" no>🏋️ 拓展演练：迁移留痕追踪（可选，供对命令行感兴趣者参考）
 ======================================================================================
 
-<div style='align: middle; margin: 15px;'>
-  <img class="animatedgif" src="../assets/chapter4_video7.gif"/>
-</div>
 
-New to <span id="assignment.2.2" lang="nolang" no>Kubernetes</span>? **Skip ahead freely.** Otherwise: every migration is itself a <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> object, which means it is auditable. In the </span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.98" lang="en" no>:
+  
 
-- **Review the migration record** (who moved, when, from where to where):
+
+初次接触 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span>？**请随意跳过。** 否则：每次迁移本身都是一个 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> 对象，这意味着它是可审计的。在</span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.98" lang="zh" no>- **查看迁移记录**（谁被迁移、何时迁移、从何处迁至何处）：
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get virtualmachineinstancemigrations -A
 ```
 
-- **Inspect the details of the completed migration:**
+- **检查已完成迁移的详细信息：**
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig describe virtualmachineinstancemigrations -A | grep -A 10 "Status"
 ```
 
-- **Think ahead:** what happens if a *node* fails without warning, before anyone can migrate? Check each VM's run strategy: <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> can reschedule VMs from a failed host automatically:
+- **未雨绸缪：** 如果某个*节点*在来得及迁移之前毫无预警地发生故障，会发生什么？检查每个虚拟机的运行策略（run strategy）：<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 可以自动将虚拟机从故障主机重新调度：
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get vm -A -o custom-columns=NAME:.metadata.name,RUNSTRATEGY:.spec.runStrategy
 ```
 
 > [!NOTE]
-> **Beyond compute:** the same zero-downtime idea also applies to *disks*. <b class="virt"><span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span></b> supports **in-place storage live migration** (moving a running VM's volumes between storage backends, for example from <span id="assignment.2.8" lang="nolang" no>Longhorn</span> to an external <span id="assignment.2.9" lang="nolang" no>CSI</span> array) without stopping the VM. Compute evacuated tonight, storage evacuated next quarter, and the gateway never notices either one.
-</span>
+> **不仅限于计算：** 同样的零停机理念也适用于*磁盘*。<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 支持**就地存储热迁移**（在无需停止虚拟机的情况下，在不同存储后端之间移动正在运行的虚拟机卷，例如从 <span id="assignment.2.8" lang="nolang" no>Longhorn</span> 迁移到外部 <span id="assignment.2.9" lang="nolang" no>CSI</span> 阵列）。今晚疏散计算资源，下个季度疏散存储资源，而网关对这两者都毫无察觉。</span>
 
-<span id="assignment.99" lang="en" no>
-💼 Why does this matter?
+<span id="assignment.99" lang="zh" no>💼 这为什么重要？
 ==============================================
 
-- **Hardware failures stop being outages.** Coolant leaks, firmware updates, host reboots: workloads simply slide to healthy nodes while your services are working.
-- **Planned maintenance without midnight windows.** One click on **Maintenance Mode** drains an entire node automatically. Routine patching happens at 2 PM instead of 2 AM, and nobody keeps a spreadsheet of which VM lives where.
-- **An audit trail regulators can read.** Every migration is a recorded API object, no more reconstructing what happened from console screenshots.
+- **硬件故障不再导致停机中断。** 冷却液泄漏、固件更新、主机重启：在您的服务正常运行的同时，工作负载只需顺畅迁移至健康节点。
+- **计划内维护无需熬夜窗口期。** 一键开启**维护模式**即可自动排空整个节点。日常打补丁可以在下午 2 点进行，而不是凌晨 2 点，也再没人需要用电子表格记录哪台虚拟机运行在哪里。
+- **监管机构一目了然的审计轨迹。** 每一次迁移都是一个记录在案的 API 对象，再也无需通过控制台截图来拼凑还原事件经过。
 
-Click **Check** to continue. 🕵️
+点击 **Check** 继续。🕵️
 
-📚 More information
-===================
-</span>
+📚 更多信息
+===================</span>
 
 - [Live Migration](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/live-migration.html)

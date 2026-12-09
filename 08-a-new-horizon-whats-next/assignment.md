@@ -2,10 +2,9 @@
 slug: a-new-horizon-whats-next
 id: qzmycpm7jtwa
 type: challenge
-title: "<span id="assignment.158" lang="en" no>\U0001F305 Chapter 8: A New Horizon</span>"
-teaser: <span id="assignment.159" lang="en" hist="vertrex-bank">The bank runs entirely on <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span>.
-  Take a victory lap, review everything you mastered, and chart where your new skills
-  can take your own datacenter.</span>
+title: "<span id="assignment.158" lang="zh" no>🌅 第八章：新的地平线</span>"
+teaser: <span id="assignment.159" lang="zh" hist="vertrex-bank">该银行完全运行在<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span>之上。
+  绕场庆祝一番，回顾你所掌握的一切，并规划你的新技能将引领你自己的数据中心走向何方。</span>
 tabs:
 - id: jw4tji5y1jbv
   title: SUSE Virtualization UI
@@ -28,10 +27,8 @@ difficulty: basic
 timelimit: 1800
 enhanced_loading: null
 ---
-<span id="assignment.160" lang="en" no>
-🌅 Chapter 8: A New Horizon
-============================
-</span>
+<span id="assignment.160" lang="zh" no>🌅 第八章：新地平线
+============================</span>
 <style type="text/css">
   * {
     font-family: suse;
@@ -130,50 +127,42 @@ enhanced_loading: null
 
 <div id="901" class="story">
 
-<span id="assignment.161" lang="en" hist="vertrex-bank">
-The dust has finally settled. The datacenter is quiet, bathed in the soft green glow of the <b class="virt"><span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span></b> nodes operating in perfect harmony.
+<span id="assignment.161" lang="zh" hist="vertrex-bank">尘埃终于落定。数据中心一片静谧，笼罩在完美协同运转的 <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 节点所散发的柔和绿光之中。
 
-<b class="bank">Vertex Trust Bank</b> is no longer shackled to the past. It is now running entirely on a lean, high-performance, cloud-native virtualization stack.
+Vertex Trust 银行不再受过去的桎梏所束缚。如今，它完全运行在一套精简、高性能的云原生虚拟化技术栈之上。
 
-Sarah stands beside you, looking at the unified dashboard on the main screen. *"I didn't think it was possible,"* she admits, shaking her head in disbelief. *"We are running containerized microservices and monolithic ledgers on the exact same fabric. Our storage is distributed, our networks are software-defined, and our licensing costs have just plummeted."*
+莎拉站在你身旁，注视着主屏幕上的统一仪表盘。“我原本以为这根本不可能实现，”她难以置信地摇了摇头，坦言道，“我们在完全相同的底层架构上，同时运行着容器化微服务和单体账本。我们的存储实现了分布式，网络是软件定义的，而我们的软件授权成本更是断崖式下降。”
 
-She turns to you and extends her hand. *"Thank you. You didn't just save our infrastructure — you saved the bank."*
-</span>
+她转向你，伸出了手。“谢谢你。你拯救的不仅是我们的基础设施——你拯救了整家银行。”</span>
 
 </div>
 
-<span id="assignment.162" lang="en" no>
-## <b class="hovereffect">🏆 Your Deeds</b>
+<span id="assignment.162" lang="zh" no>## 🏆 你的成就
 
-You conquered incredible odds during your time here:
+在这里的时光里，你克服了重重险阻：
 
-| Chapter | Crisis | Skill you mastered |
+| 章节 | 危机 | 你掌握的技能 |
 |:--------|:-------|:-------------------|
-| 🏦 The Arrival | A drowning legacy datacenter | Inspecting the platform dashboard, <span id="assignment.2.8" lang="nolang" no>Longhorn</span> storage, and Rancher Prime |
-| 🛗 The Subterranean Divide | Two warring hardware silos | Uniting VMs and containers on one <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> fabric |
-| ⚡ The Flash Crash | A market meltdown | Deploying VMs in minutes with images, volumes, and cloud-init |
-| 🌊 The Rising Tide | A flooded server rack | Zero-downtime live migration and one-click node evacuation |
-| 🕵️ The Invisible Intruder | A lateral attack path | Software-defined VLANs and isolated SDN subnets |
-| ⏪ The Unthinkable Error | A deleted $100M record | Snapshots, staging clones, storage tiers, and scheduled off-cluster backups |
-| 🤠 The Stampede | A compute famine | Golden VM templates, stamping out identical fleets on demand |
-</span>
+| 🏦 初来乍到 | 陷入泥潭的传统数据中心 | 检查平台仪表板、<span id="assignment.2.8" lang="nolang" no>Longhorn</span>存储以及 Rancher Prime |
+| 🛗 地下鸿沟 | 两个相互割裂的硬件孤岛 | 在同一个 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> 架构上统一虚拟机与容器 |
+| ⚡ 闪电崩盘 | 市场崩溃 | 利用镜像、卷和 cloud-init 在数分钟内部署虚拟机 |
+| 🌊 汹涌浪潮 | 被水淹没的服务器机柜 | 零停机热迁移与一键节点排空 |
+| 🕵️ 隐形入侵者 | 横向攻击路径 | 软件定义 VLAN 与隔离的 SDN 子网 |
+| ⏪ 难以置信的失误 | 被误删的 1 亿美元记录 | 快照、暂存克隆、存储分层以及定时集群外备份 |
+| 🤠 奔腾狂潮 | 算力饥荒 | 金牌虚拟机模板，按需快速批量创建完全相同的集群 |</span>
 
 
 <div id="902" class="story">
 
-<span id="assignment.163" lang="en" hist="vertrex-bank">
-Your work at <b class="bank">Vertex Trust Bank</b> is complete — but the digital frontier is vast and constantly evolving. There are always new architectures to design and new systems to modernize.
-</span>
+<span id="assignment.163" lang="zh" hist="vertrex-bank">您在 Vertex Trust Bank 的工作已经完成——但数字前沿广袤无垠，且在不断演进。总有新的架构需要去设计，新的系统需要进行现代化改造。</span>
 
 </div>
 
 
-<span id="assignment.164" lang="en" no>
-🔐 Login Credentials
+<span id="assignment.164" lang="zh" no>🔐 登录凭据
 ====================
 
-The <span id="assignment.69.1" lang="nolang" no>**SUSE Virtualization**</span> UI and **Rancher Prime** UI use the same credentials.
-</span>
+<span id="assignment.69.1" lang="nolang" no>**SUSE Virtualization**</span> UI 与 **Rancher Prime** UI 使用相同的凭据。</span>
 
 <span id="assignment.70" lang="nolang" no>Username:</span>
 
@@ -197,56 +186,48 @@ admin
 
 
 
-<span id="assignment.165" lang="en" no>
-🧭 Victory lap: the lab is still yours
+<span id="assignment.165" lang="zh" no>🧭 胜利巡礼：实验室依然属于你
 =======================================
 
-The lab environment will remain active until your timer expires. Feel free to dig into the dashboard and experiment with the infrastructure you have built. Some ideas:
+实验环境在计时结束前将一直保持可用。欢迎随时深入探索仪表板，并在你所构建的基础设施上进行实验。以下是一些建议：
 
-- **Take a final inventory of the empire you built.** Tour the </span>[button label="SUSE Virtualization UI" variant="success"](tab-0)<span id="assignment.166" lang="en" no>: the <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span> page, the **Networks** you defined, the **Templates** blueprint, and the **Backup & Snapshot** history: every crisis of the week left its mark here.
+- **最后盘点一下你建立的帝国。** 巡视</span>[button label="SUSE Virtualization UI" variant="success"](tab-0)<span id="assignment.166" lang="zh" no>: <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span> 页面、你定义的 **Networks**、**Templates** 蓝图，以及 **Backup & Snapshot** 历史：本周的每一次危机都在这里留下了印记。
 
-- **Design your own crisis.** Create a new VM from scratch: pick the image, size it, cloud-init it, snapshot it, live-migrate it. No instructions this time. You know the way.
+- **设计你自己的危机。** 从零开始创建一台新 VM：挑选镜像、配置规格、配置 cloud-init、创建快照、执行热迁移。这次没有指导步骤。你已经知道该怎么做了。
 
-- **For the command-line curious (optional):** the API is yours:
+- **面向命令行爱好者（可选）：** API 任你掌控：
 
 ```bash,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get vm -A && kubectl  --kubeconfig .rodeo/harvester-kubeconfig get network-attachment-definitions -A && kubectl --kubeconfig .rodeo/harvester-kubeconfig get VirtualMachineBackup -A
-```
-</span>
+```</span>
 
 
-<span id="assignment.167" lang="en" no>
-🚀 What's next on your horizon?
+<span id="assignment.167" lang="zh" no>🚀 展望未来，您的下一步是什么？
 ===============================
 
-- 📖 Keep your skills sharp by digging into the deep technical architecture in the [SUSE Virtualization Documentation](https://documentation.suse.com/cloudnative/virtualization/latest/en/introduction/overview.html).
+- 📖 深入研读 [SUSE 虚拟化文档](https://documentation.suse.com/cloudnative/virtualization/latest/en/introduction/overview.html) 中的深层技术架构，不断精进您的技能。
 
-- 🐮 Learn how to manage **fleets of these clusters at scale** (one Rancher Prime managing every <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> cluster in every branch datacenter) with [<span id="assignment.2.15" lang="nolang" no>SUSE Rancher Prime</span>](https://documentation.suse.com/cloudnative/rancher-manager/latest/en/rancher-manager.html).
+- 🐮 了解如何通过 [<span id="assignment.2.15" lang="nolang" no>SUSE Rancher Prime</span>](https://documentation.suse.com/cloudnative/rancher-manager/latest/en/rancher-manager.html) **大规模管理海量此类集群**（通过一个 Rancher Prime 管理每个分支数据中心中的每一个 <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 集群）。
 
-- 🧪 Rebuild this at home: <b class="virt"><span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span></b> is open source. Grab the ISO, install it on any spare x86 box, and run your own VMs.
+- 🧪 在家中自行搭建：<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 是开源的。获取 ISO 镜像，将其安装在任何闲置的 x86 设备上，即可运行您自己的虚拟机。
 
-- 🤝 You are never alone on this trail: SUSE customers consistently rate <span id="assignment.167.1" lang="nolang" no>**SUSE Support**</span> among the best in the industry, and customer feedback directly shapes how the products evolve. Working with <b class="suse">SUSE</b> means a seat at the table, not a ticket in a queue. That is the open-source difference.
+- 🤝 在这条探索之路上，您绝非孤军奋战：SUSE 客户始终将 <span id="assignment.167.1" lang="nolang" no>**SUSE Support**</span> 评为业内顶尖水平，而且客户的反馈会直接推动产品的演进。与 SUSE 合作意味着您拥有参与决策的席位，而不仅是工单队列中的一个编号。这就是开源的与众不同之处。
 
-- 💬 Talk to your <b class="suse">SUSE</b> representative about what this story would look like with **your** legacy cluster in the darkest corner of the room.
-</span>
+- 💬 与您的 SUSE 代表交流，探讨当面对**您**放置在机房最隐蔽角落的遗留集群时，这个故事又将如何书写。</span>
 
 <div id="903" class="story">
 
-<span id="assignment.168" lang="en" hist="vertrex-bank">
-It has been an absolute honor working alongside you!
+<span id="assignment.168" lang="zh" hist="vertrex-bank">能与您并肩工作是我的莫大荣幸！
 
-**Happy migrating!** 🎉
-</span>
+**祝迁移顺利！** 🎉</span>
 
 </div>
 
-<span id="assignment.169" lang="en" no>
-📚 More information
+<span id="assignment.169" lang="zh" no>📚 更多信息
 ===================
 
-- [<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span>: Overview](https://documentation.suse.com/cloudnative/virtualization/latest/en/introduction/overview.html)
-- [Creating <span id="assignment.6.2" lang="nolang" no>Virtual Machines</span>](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/create-vm.html)
-- [Live Migration](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/live-migration.html)
-- [Backup and Restore](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/backup-restore.html)
-- [Cluster Networking](https://documentation.suse.com/cloudnative/virtualization/latest/en/networking/cluster-network.html)
-</span>
+- [<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span>：概述](https://documentation.suse.com/cloudnative/virtualization/latest/en/introduction/overview.html)
+- [创建 <span id="assignment.6.2" lang="nolang" no>Virtual Machines</span>](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/create-vm.html)
+- [实时迁移](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/live-migration.html)
+- [备份与恢复](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/backup-restore.html)
+- [集群网络](https://documentation.suse.com/cloudnative/virtualization/latest/en/networking/cluster-network.html)</span>
