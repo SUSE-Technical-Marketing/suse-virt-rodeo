@@ -2,8 +2,9 @@
 slug: the-flash-crash-first-vm
 id: 09d4eiczcvaw
 type: challenge
-title: '<span id="assignment.33" lang="zh" hist="vertrex-bank">⚡ 第三章：闪电崩盘</span>'
-teaser: <span id="assignment.34" lang="zh" hist="vertrex-bank">亚洲市场正在崩盘，量化分析师们现在立刻就需要计算引擎。只需几分钟而非数天，即可部署一台配置完备、带有存储与凭据的虚拟机。</span>
+title: '<span id="assignment.33" lang="en" hist="vertrex-bank">⚡ Chapter 3: The Flash Crash</span>'
+teaser: <span id="assignment.34" lang="en" hist="vertrex-bank">The Asian markets are melting down and the quants need a calculation engine
+  NOW. Deploy a fully configured VM with storage and credentials in minutes, not days.</span>
 tabs:
 - id: 6byxu4pxkfpm
   title: SUSE Virtualization UI
@@ -26,8 +27,12 @@ difficulty: basic
 timelimit: 3000
 enhanced_loading: null
 ---
-<span id="assignment.35" lang="zh" hist="vertrex-bank">⚡ 第三章：闪崩
-=============================</span>
+<span id="assignment.35" lang="en" hist="vertrex-bank">
+
+⚡ Chapter 3: The Flash Crash
+=============================
+
+</span>
 
 <style type="text/css">
   * {
@@ -154,30 +159,38 @@ enhanced_loading: null
 
 <div id="301" class="story">
 
-<span id="assignment.36" lang="zh" hist="vertrex-bank">你正坐在数据中心外的一间临时办公室里，网络拓扑图刚审查到一半，头顶的应急灯突然闪烁起刺眼的黄光。对讲机发出沙沙的杂音，随即传出声音。是**量化交易主管**，他的声音听起来惊慌失措。
+<span id="assignment.36" lang="en" hist="vertrex-bank">
+You are sitting in a makeshift office just outside the datacenter, halfway through reviewing the network topology, when the overhead emergency lights suddenly pulse a harsh yellow. Your radio crackles to life. It is the **Head of Quantitative Trading**, and he sounds panicked.
 
-“*亚洲市场出现重大异常！*”他在喧嚣狂乱的交易大厅背景音中嘶吼着。“*我们现有的算法模型解析传入数据流的速度不够快。我们需要立即部署一台全新的专用高性能计算引擎，并配备辅助高速数据卷，否则接下来的十分钟内我们将损失数百万！*”
+*"We have a <span class="danger">massive anomaly</span> in the Asian markets!"* he shouts over the chaotic background noise of a frenzied trading floor. *"Our current algorithmic models are failing to parse the incoming data stream fast enough. We need a new, dedicated high-performance calculation engine deployed immediately, complete with a secondary high-speed data volume, or we are going to bleed millions in the next ten minutes!"*
 
-在过去，要在 Vertex Trust 银行完成这种紧急请求，意味着需要提交高优先级工单，等待基础设施团队分配存储空间，然后手动安装操作系统。这是一个需要耗费**数天**的过程。
+In the past, fulfilling this emergency request at <b class="bank">Vertex Trust Bank</b> meant opening a priority ticket, waiting for the infrastructure team to carve out storage allocations, and manually installing an operating system. It was a process that took **days**.
 
-你没有数天时间。**你只有几分钟。**
+You do not have days. **You have minutes.**
 
-你完全绕过了传统的工单系统，准备在短短几秒钟内完成一台配置齐全的 <span id="assignment.2.6" lang="nolang" no>Linux</span> 虚拟机（已注入安全凭证并挂载存储）的部署。</span>
+
+
+You bypass the legacy ticketing system entirely and prepare to deploy a fully configured <span id="assignment.2.6" lang="nolang" no>Linux</span> virtual machine (with injected security credentials and attached storage) in mere seconds.
+</span>
 </div>
 
 
-<span id="assignment.37" lang="zh" no>## 🎯 您的任务目标
+<span id="assignment.37" lang="en" no>
+<div class="missionbox">
 
-1. 验证操作系统镜像
-2. 置备 <span id="assignment.37.1" lang="zh" hist="vertrex-bank">计算引擎</span>
-3. 访问 Web 控制台
+## 🎯 Your Quest Objectives
 
+1. Verify the operating system image
+2. Provision the <span id="assignment.37.1" lang="en" hist="vertrex-bank">calculation engine</span>
+3. Access the Web Console
 
+</div>
 
-🔐 登录凭据
+🔐 Login Credentials
 ====================
 
-**<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span>** UI 和 **Rancher Prime** UI 使用相同的凭据。</span>
+The **<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span>** UI and **Rancher Prime** UI use the same credentials.
+</span>
 
 <span id="assignment.10" lang="nolang" no>Username</span>:
 
@@ -202,29 +215,32 @@ admin
 
 
 
-<span id="assignment.38" lang="zh" no>📀 任务 1：验证操作系统镜像
+<span id="assignment.38" lang="en" no>
+📀 Task 1: Verify the operating system image
 ============================================
 
-前往</span> [button label="<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> UI" variant="success"](tab-0) <span id="assignment.39" lang="zh" no>，导航到左侧面板中的 **<span id="assignment.6.3" lang="nolang" no>Images</span>**，并确认基础 <span id="assignment.39.1" lang="nolang" no>**SLES-16.0-Minimal-VM.x86_64-Cloud-GM.qcow2**</span> 操作系统镜像存在且被标记为 **<span id="assignment.6.17" lang="nolang" no>Active</span>**。
+Go to the </span> [button label="<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> UI" variant="success"](tab-0) <span id="assignment.39" lang="en" no>, navigate to **<span id="assignment.6.3" lang="nolang" no>Images</span>** on the left side panel, and confirm that the base <span id="assignment.39.1" lang="nolang" no>**SLES-16.0-Minimal-VM.x86_64-Cloud-GM.qcow2**</span> operating system image is present and marked as **<span id="assignment.6.17" lang="nolang" no>Active</span>**.
 
 > [!NOTE]
-> <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 中的 <span id="assignment.6.3" lang="nolang" no>Images</span> 是全集群范围的黄金母盘。从该镜像启动的每个虚拟机都会获得其专属的写时复制（copy-on-write）磁盘。镜像本身绝不会被修改。
+> <span id="assignment.6.3" lang="nolang" no>Images</span> in <b class="virt"><span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span></b> are cluster-wide golden masters. Every VM you boot from this image gets its own copy-on-write disk. The image itself is never modified.
 
-**如果镜像缺失**，您可以在几秒钟内自行添加，无需等待存储管理员。
+**If the image were missing**, you could add it yourself in seconds, no waiting for a storage admin.
 
-镜像可以通过 URL 创建、从您的工作站上传，或者通过 <span id="assignment.39.2" lang="nolang" no>**Images > Create**</span> 从现有卷导出：
+Images can be created from a URL, uploaded from your workstation, or exported from an existing volume via <span id="assignment.39.2" lang="nolang" no>**Images > Create**</span>:
 
+<div style='align: middle; margin: 15px;'>
+  <img class="animatedgif" src="../assets/chapter3-new-image.gif"/>
+</div>
 
-  
+For example, let's add a new image:
 
+1. Go to **<span id="assignment.6.3" lang="nolang" no>Images</span>** on the left panel and click <span id="assignment.19.3" lang="nolang" no>**Create**</span>, then fill in the following details:
+   - <span id="assignment.39.3" lang="nolang" no>**Namespace**</span>: <b class="highlightcopy">official-images</b>
+   - <span id="assignment.19.4" lang="nolang" no>**Name**</span>: filled in automatically
+   - <b style="color:#30ba78;">Basics</b>:
+     - <span id="assignment.39.4" lang="nolang" no>**URL**</span>:
 
-例如，我们来添加一个新镜像：
-
-1. 转到左侧面板上的 **<span id="assignment.6.3" lang="nolang" no>Images</span>** 并点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>，然后填写以下详细信息：
-   - <span id="assignment.39.3" lang="nolang" no>**Namespace**</span>: official-images
-   - <span id="assignment.19.4" lang="nolang" no>**Name**</span>: 自动填充
-   - 基本信息:
-     - <span id="assignment.39.4" lang="nolang" no>**URL**</span>:</span>
+</span>
 
 <div class="cred">
 
@@ -235,37 +251,40 @@ http://192.168.122.1:8889/SLES15-SP7-Minimal-VM.x86_64-Cloud-GM.qcow2
 </div>
 
 
-<span id="assignment.40" lang="zh" no>2. 点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>
+<span id="assignment.40" lang="en" no>
 
-您刚刚创建的镜像将以 <span id="assignment.40.1" lang="nolang" no>**Downloading**</span> 状态显示在列表中。您可以在进度列中关注其进度。
+2. Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>
 
-继续进行下一个任务；下载完成后，屏幕右上角的**通知铃铛**中会显示一条提醒。
+The image you just created appears in the list with the state <span id="assignment.40.1" lang="nolang" no>**Downloading**</span>. You can follow it in the progress column.
+
+Move on to the next task; once the download completes, an alert shows up in the **notification bell** at the top right of the screen.
 
 
 > [!NOTE]
-> 下载在服务器端运行，来自该实验自身网络上的本地镜像源，因此只需几秒钟即可完成。一旦 <span id="assignment.2.8" lang="nolang" no>Longhorn</span> 完成复制，该镜像将变为 **<span id="assignment.6.17" lang="nolang" no>Active</span>**。
+> The download runs server-side, from a local mirror on this lab's own network, so it lands in seconds. The image becomes **<span id="assignment.6.17" lang="nolang" no>Active</span>** once <span id="assignment.2.8" lang="nolang" no>Longhorn</span> has it replicated.
 
 
-🚀 任务 2：配置计算引擎
+🚀 Task 2: Provision the calculation engine
 ===========================================
 
 
-在此任务中，我们将创建我们的第一台虚拟机。
+For this task we are going to create our first VM.
 
 
 > [!NOTE]
-> 在收到指示之前，请勿点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>。
+> Please don't click <span id="assignment.19.3" lang="nolang" no>**Create**</span> until instructed.
+
+<div style='align: middle; margin: 15px;'>
+  <img class="animatedgif" src="../assets/chapter3-new-vm.gif"/>
+</div>
 
 
-  
+Navigate to <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span> and click the <span id="assignment.19.3" lang="nolang" no>**Create**</span> button.
 
+<span id="assignment.40.3" lang="en" hist="vertrex-bank">Configure the engine exactly as the quants need it:</span>
 
-
-导航至 <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span> 并点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span> 按钮。
-
-<span id="assignment.40.3" lang="zh" hist="vertrex-bank">完全按照量化人员的需求配置引擎：</span>
-
-- <span id="assignment.19.4" lang="nolang" no>**Name**</span>:</span>
+- <span id="assignment.19.4" lang="nolang" no>**Name**</span>:
+</span>
 <div class="cred">
 
 ```txt
@@ -286,9 +305,11 @@ prod
 </div>
 
 
-<span id="assignment.42" lang="zh" no>如果命名空间不存在，则创建它。
+<span id="assignment.42" lang="en" no>
+  If the namespace does not exist, create it.
 
-- <span id="assignment.42.1" lang="nolang" no>**CPU**</span>:</span>
+- <span id="assignment.42.1" lang="nolang" no>**CPU**</span>:
+</span>
 <div class="cred">
 
 ```txt
@@ -310,17 +331,21 @@ prod
 </div>
 
 
-<span id="assignment.44" lang="zh" hist="vertrex-bank">注意极低的资源占用：我们未来的量化团队技术精湛，其应用程序针对低延迟和低资源消耗进行了极致优化。</span>
+<span id="assignment.44" lang="en" hist="vertrex-bank">
+Notice the very low resources: our future crew of quants is highly skilled, and their application is extremely optimized for low latency and low resource usage.
+</span>
 
-<span id="assignment.45" lang="zh" no>- <span id="assignment.45.1" lang="nolang" no>**SSHKey**</span>: prod/default
+<span id="assignment.45" lang="en" no>
+- <span id="assignment.45.1" lang="nolang" no>**SSHKey**</span>: <b class="highlightcopy">prod/default</b>
 
 
 
 
-在 <span id="assignment.6.4" lang="nolang" no>Volumes</span> 选项卡（绿色的，不要与黑色的混淆）下，填写以下详细信息：
+Under the <b style="color:#30ba78;"><span id="assignment.6.4" lang="nolang" no>Volumes</span></b> tab (green, not to be confused with the one in black), fill in the following details:
 
-- <span id="assignment.45.2" lang="nolang" no>**Image**</span>: official-images/SLES-16.0-Minimal-VM.x86_64-Cloud-GM.qcow2
-- <span id="assignment.45.3" lang="nolang" no>**Size**</span>:</span>
+- <span id="assignment.45.2" lang="nolang" no>**Image**</span>: <b class="highlightcopy">official-images/SLES-16.0-Minimal-VM.x86_64-Cloud-GM.qcow2</b>
+- <span id="assignment.45.3" lang="nolang" no>**Size**</span>:
+</span>
 <div class="cred">
 
 ```txt
@@ -329,9 +354,11 @@ prod
 
 </div>
 
-<span id="assignment.46" lang="zh" no>然后点击 <span id="assignment.46.1" lang="nolang" no>**Add Volume**</span> 添加新卷，并填写以下详细信息：
+<span id="assignment.46" lang="en" no>
+Then add a new volume by clicking <span id="assignment.46.1" lang="nolang" no>**Add Volume**</span>, and fill in the following details:
 
-- <span id="assignment.19.4" lang="nolang" no>**Name**</span>:</span>
+- <span id="assignment.19.4" lang="nolang" no>**Name**</span>:
+</span>
 <div class="cred">
 
 ```txt
@@ -351,31 +378,43 @@ market-data-vol
 
 </div>
 
-<span id="assignment.48" lang="zh" hist="vertrex-bank">现在将引擎接入银行网络。</span><span id="assignment.49" lang="zh" no>在 <span id="assignment.49.1" lang="nolang" no><b style="color:#30ba78;">Networks</b></span> 选项卡下（绿色，请勿与黑色的混淆）：
+<span id="assignment.48" lang="en" hist="vertrex-bank">
+Now wire the engine into the bank's network.</span><span id="assignment.49" lang="en" no>Under the <span id="assignment.49.1" lang="nolang" no><b style="color:#30ba78;">Networks</b></span> tab (green, not to be confused with the one in black):
 
-- <span id="assignment.49.2" lang="nolang" no>**Network**</span>：<span id="assignment.49.3" lang="nolang" no><b class="highlightcopy">prod/service</b></span></span>
+- <span id="assignment.49.2" lang="nolang" no>**Network**</span>: <span id="assignment.49.3" lang="nolang" no><b class="highlightcopy">prod/service</b></span>
+
+
+
+
+</span>
 <div id="302" class="story">
 
 
-<span id="assignment.50" lang="zh" hist="vertrex-bank">这满足了交易员对辅助高速数据盘的需求。在后台，两个磁盘都会变成复制<span id="assignment.2.8" lang="nolang" no>Longhorn</span>卷，即使物理磁盘在交易途中损坏，市场数据也依然得以保存。</span>
+<span id="assignment.50" lang="en" hist="vertrex-bank">
+This fulfills the trader's request for a secondary high-speed data drive. Behind the scenes, both disks become replicated <span id="assignment.2.8" lang="nolang" no>Longhorn</span> volumes, the market data survives even if a physical disk dies mid-trade.
+</span>
 
 </div>
 
 
-<span id="assignment.51" lang="zh" no>由于这是一个混合环境集群，让我们确保该虚拟机仅在生产节点上运行。
+<span id="assignment.51" lang="en" no>
 
-点击 <span id="assignment.51.1" lang="nolang" no><b style="color:#30ba78;">Node Scheduling</b></span>：<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 提供了三个选项：
 
-- <span id="assignment.51.2" lang="nolang" no>**Any available node**</span>：由 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> 调度器选择放置虚拟机的位置，且**实时迁移保持启用**
-- <span id="assignment.51.3" lang="nolang" no>**Specific node**</span>：将虚拟机固定到一个节点（无法迁移）
-- <span id="assignment.51.4" lang="nolang" no>**Scheduling rules**</span>：基于节点标签的亲和性规则（GPU 功能、NUMA 拓扑、网络区域……）
+Since this is a mixed-environment cluster, let's make sure the VM runs only on production nodes.
 
-配置生产规则：
+Click on <span id="assignment.51.1" lang="nolang" no><b style="color:#30ba78;">Node Scheduling</b></span>: <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> offers three choices:
 
-1. 选择 <span id="assignment.51.5" lang="nolang" no>**Run virtual machine on node(s) matching scheduling rules**</span>
-2. 点击 <span id="assignment.51.6" lang="nolang" no>**Add Node Selector**</span>，然后点击 <span id="assignment.51.7" lang="nolang" no>**Add Rule**</span>：
+- <span id="assignment.51.2" lang="nolang" no>**Any available node**</span>: the <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> scheduler chooses where to place the VM, and **live migration stays enabled**
+- <span id="assignment.51.3" lang="nolang" no>**Specific node**</span>: pin the VM to one node (no migration possible)
+- <span id="assignment.51.4" lang="nolang" no>**Scheduling rules**</span>: affinity rules based on node labels (GPU capability, NUMA topology, network zone…)
 
-- <span id="assignment.51.8" lang="nolang" no>**Key**</span>：</span>
+Configure the production rule:
+
+1. Select <span id="assignment.51.5" lang="nolang" no>**Run virtual machine on node(s) matching scheduling rules**</span>
+2. Click <span id="assignment.51.6" lang="nolang" no>**Add Node Selector**</span>, then <span id="assignment.51.7" lang="nolang" no>**Add Rule**</span>:
+
+- <span id="assignment.51.8" lang="nolang" no>**Key**</span>:
+</span>
 <div class="cred">
 
 ```txt
@@ -396,11 +435,13 @@ prod
 </div>
 
 
-<span id="assignment.53" lang="zh" no>现在为其分配一个标签：
+<span id="assignment.53" lang="en" no>
+Now assign it a label:
 
-转到 <span id="assignment.53.1" lang="nolang" no><b style="color:#30ba78;">Labels</b></span> 选项卡（不要与 <span id="assignment.53.2" lang="nolang" no>"Instance Labels"</span> 混淆）并点击 <span id="assignment.53.3" lang="nolang" no>**Add Label**</span>：
+Go to the <span id="assignment.53.1" lang="nolang" no><b style="color:#30ba78;">Labels</b></span> tab (not to be confused with <span id="assignment.53.2" lang="nolang" no>"Instance Labels"</span>) and click <span id="assignment.53.3" lang="nolang" no>**Add Label**</span>:
 
-- <span id="assignment.51.8" lang="nolang" no>**Key**</span>：</span>
+- <span id="assignment.51.8" lang="nolang" no>**Key**</span>:
+</span>
 <div class="cred">
 
 ```txt
@@ -420,14 +461,16 @@ prod
 
 </div>
 
-<span id="assignment.54" lang="zh" no>这将有助于我们在未来通过自动化管理该虚拟机。
+<span id="assignment.54" lang="en" no>
+This will help us manage the VM with future automation.
 
 
-导航至 <span id="assignment.54.1" lang="nolang" no><b style="color:#30ba78;">Advanced Options</b></span>（不要与左侧列中的 <span id="assignment.54.2" lang="nolang" no>'Advanced'</span> 混淆），然后选择 <span id="assignment.54.3" lang="nolang" no>**Cloud Configuration**</span>，以确保系统启动时应用了所有必需的设置并安装了相关软件包。
+Navigate to <span id="assignment.54.1" lang="nolang" no><b style="color:#30ba78;">Advanced Options</b></span> (don't mistake it with <span id="assignment.54.2" lang="nolang" no>'Advanced'</span> on the left column), then select <span id="assignment.54.3" lang="nolang" no>**Cloud Configuration**</span>, to make sure the system comes up with all the required settings and packages installed.
 
-点击 <span id="assignment.54.4" lang="nolang" no>**User Data Template**</span> 并选择 <span id="assignment.54.5" lang="nolang" no>**Create New**</span> 以定义标准模板。将其命名为：
+Click on <span id="assignment.54.4" lang="nolang" no>**User Data Template**</span> and select <span id="assignment.54.5" lang="nolang" no>**Create New**</span> to define a standard template. Name it:
 
-- <span id="assignment.19.4" lang="nolang" no>**Name**</span>：</span>
+- <span id="assignment.19.4" lang="nolang" no>**Name**</span>:
+</span>
 <div class="cred">
 
 ```txt
@@ -437,7 +480,8 @@ prod
 </div>
 
 
-<span id="assignment.55" lang="zh" no>对于 <span id="assignment.55.1" lang="nolang" no>**User Data**</span>，请输入：
+<span id="assignment.55" lang="en" no>
+For the <span id="assignment.55.1" lang="nolang" no>**User Data**</span>, enter:
 
 ```yaml
 #cloud-config
@@ -458,14 +502,21 @@ ssh_authorized_keys:
     AAAAC3NzaC1lZDI1NTE5AAAAIFdt8wX4G0WGg/l4uDq/LntBO7WiNyqh0+pNUzF/NfMa
 ```
 
-通过点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>（模板框内）以保存模板
+Save the template by clicking in <span id="assignment.19.3" lang="nolang" no>**Create**</span> (inside the template box)
 
-由于该模板位于 <span id="assignment.55.2" lang="nolang" no><b class="highlightcopy">prod</b></span> 命名空间中，且本身也被命名为 <span id="assignment.55.2" lang="nolang" no><b class="highlightcopy">prod</b></span>，因此它变成了 prod/prod：生产标准，可直接供每台虚拟机使用。</span>
+
+Since the template lives in the <span id="assignment.55.2" lang="nolang" no><b class="highlightcopy">prod</b></span> namespace and is itself named <span id="assignment.55.2" lang="nolang" no><b class="highlightcopy">prod</b></span>, it becomes <b class="highlightcopy">prod/prod</b>: the production standard, ready to use for every VM.
+
+
+</span>
 <div id="303" class="story">
-<span id="assignment.56" lang="zh" hist="vertrex-bank">交易台的防火墙团队还有一个要求：</span>
+<span id="assignment.56" lang="en" hist="vertrex-bank">
+The trading desk's firewall team has one more demand:
+</span>
 </div>
 
-<span id="assignment.57" lang="zh" no>引擎必须在**可预测的地址**上启动，而不是使用 DHCP 分配的任意地址。在 <span id="assignment.57.1" lang="nolang" no>**Network Data**</span> 字段中输入：
+<span id="assignment.57" lang="en" no>
+The engine must come up on a **predictable address**, not whatever DHCP hands out. In the <span id="assignment.57.1" lang="nolang" no>**Network Data**</span> field, enter:
 
 ```yaml
 version: 2
@@ -479,93 +530,103 @@ ethernets:
         - 192.168.122.1
 ```
 
-Cloud-init 会在首次启动时应用这两项配置：<span id="assignment.57.2" lang="nolang" no><b class="highlightcopy">the-engine-01</b></span> 将在 `192.168.122.50` 上线，完全无需任何部署后的手动设置。
+Cloud-init applies both on first boot: <span id="assignment.57.2" lang="nolang" no><b class="highlightcopy">the-engine-01</b></span> will come online at `192.168.122.50` with zero post-deployment manual setup.
 
 > [!NOTE]
-> 这就是 **cloud-init**，各大主流公有云都在使用的同款行业标准机制。
-> 在实际场景中，针对该服务器的用途会有更完善的自动化流程和专用模板。
+> This is **cloud-init**, the same industry-standard mechanism used by every major public cloud.
+> In a real-case scenario there would be more complete automation and dedicated templates for this server's purpose.
 
 
-现在我们已经完成了配置，请点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span> 初始化虚拟机的部署。
+Now we have finished the configuration please click <span id="assignment.19.3" lang="nolang" no>**Create**</span> to initialize the deployment of the Virtual Machine.
 
-无需等待其完成启动，请继续进行下一个任务。</span>
+Don't wait for it to finish booting, please proceed to the next task.
+</span>
 
 <div id="304" class="story">
-<span id="assignment.58" lang="zh" hist="vertrex-bank">调度规则使您能够将关键系统与其他工作负载隔离开来，例如，将交易引擎固定在低延迟节点上，而批处理作业则共享其余节点。此处保留“任何可用节点”至关重要：正是它使下一章中的零停机疏散成为可能。</span>
+<span id="assignment.58" lang="en" hist="vertrex-bank">
+Scheduling rules let you separate critical systems from other workloads, for example, pinning the trading engines to low-latency nodes while batch jobs share the rest. Keeping "any available node" here matters: it is what makes the zero-downtime evacuation in the next chapter possible.
+</span>
 
 </div>
 
-<span id="assignment.59" lang="zh" hist="vertrex-bank">> [!NOTE]
-> **当微秒关乎金钱：** 高频交易业务所要求的远不止放置规则和专用硬件。<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 可以将**专用 CPU 核心绑定**到虚拟机、实现硬件直通、利用 **SR-IOV**（同时支持网卡和 GPU）进行硬件虚拟化，并将数据中心 GPU 切分为硬件隔离的 **MIG 分区**，使多个虚拟机在共享一块 GPU 的同时免受“嘈杂邻居”干扰。为虚拟机分配专用物理资源能够换取**可预测且一致的延迟**。本练习仅用于教学目的，不构成搭建高频交易应用的推荐配置方案。</span>
+<span id="assignment.59" lang="en" hist="vertrex-bank">
+> [!NOTE]
+> **When microseconds are money:** the high-frequency trading desk will demand more than placement rules and dedicated hardware. <b class="virt"><span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span></b> can **pin dedicated CPU cores** to a VM, pass hardware straight through, virtualize hardware using **SR-IOV** (for both NICs and GPUs), and slice datacenter GPUs into hardware-isolated **MIG partitions** so several VMs share one GPU with no noisy neighbors. Dedicating physical resources to a VM buys **predictable, consistent latency**. This exercise is just for educational purposes and not a recommendation for how to setup a high-frequency trading application.</span>
 
-<span id="assignment.60" lang="zh" no>> [!IMPORTANT]
-> 由于本实验运行在**嵌套配置**上，I/O 性能会比平时略慢，置备过程需要几分钟时间。在虚拟机启动期间，我们为您准备了一些活动！请前往“附加演练”（Bonus Drills），了解如何使用 CLI 与 <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> API 进行交互。<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> 中的一切都是 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> 对象，这意味着您可以通过底层 RKE2 集群，借助 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> API 对其进行管理。
-> 完成后，请返回任务 3。
+<span id="assignment.60" lang="en" no>
+> [!IMPORTANT]
+> Since this lab runs on a **nested configuration**, I/O performance is a bit slower than usual, and the provisioning process will take a few minutes. While your VM spins up, we have some entertainment lined up for you! Head over to Bonus Drills to learn how to interact with the <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> API using the CLI. Everything in <span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span> is a <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> object, which means you can manage it via the <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> API through the underlying RKE2 cluster.
+> Once you're done, jump back into Task 3.
 
-🖥️ 任务 3：访问 Web 控制台
+🖥️ Task 3: Access the Web Console
 =================================
 
-监控</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.61" lang="zh" no>直到虚拟机进入 **Running** 状态。
+Monitor the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.61" lang="en" no> until the virtual machine transitions to the **Running** state.
+
+<div style='align: middle; margin: 15px;'>
+  <img class="animatedgif" src="../assets/chapter3-vm-vnc.gif"/>
+</div>
 
 
-  
+1. Click the <span id="assignment.61.1" lang="nolang" no>**Console**</span> button on the virtual machine row to open the VNC web console
+2. Observe that this method gives you access to the system even without a network connection. **Don't wait for the installation to finish, just move on to the next task**.
+3. Close the console window
 
 
 
-1. 点击虚拟机所在行的 <span id="assignment.61.1" lang="nolang" no>**Console**</span> 按钮以打开 VNC Web 控制台
-2. 观察此方法即使在没有网络连接的情况下也能让您访问系统。**无需等待安装完成，直接进入下一个任务即可**。
-3. 关闭控制台窗口
-
-
-
-🏋️ 进阶演练：透过抽象看本质（可选，供对命令行好奇的用户参考）
+🏋️ Bonus Drills: see through the abstraction (optional, for the command-line curious)
 ========================================================================================
 
-刚接触 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span>？**请随意跳过。** 否则，回到</span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.62" lang="zh" no>，来看看平台实际上为你创建了什么：
+New to <span id="assignment.2.2" lang="nolang" no>Kubernetes</span>? **Skip ahead freely.** Otherwise, back in the </span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.62" lang="en" no>, look at what the platform actually created for you:
 
-- **黄金镜像也是 API 对象：**
+- **The golden images are API objects too:**
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get virtualmachineimages -A
 ```
 
-- **该虚拟机是一个 <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> 资源：**
+- **The VM is a <span id="assignment.2.2" lang="nolang" no>Kubernetes</span> resource:**
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get virtualmachines -n prod
 ```
 
-- **运行中的实例及其所在节点和 IP**（即你用于 SSH 的同一个 IP）：
+- **The running instance, with its node and IP** (the same IP you used for SSH):
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get vmi -n prod -o wide
 ```
 
-- **磁盘是由 <span id="assignment.2.8" lang="nolang" no>Longhorn</span> 支持的普通 <span id="assignment.62.1" lang="nolang" no>PersistentVolumeClaims</span>：**
+- **The disks are ordinary <span id="assignment.62.1" lang="nolang" no>PersistentVolumeClaims</span> backed by <span id="assignment.2.8" lang="nolang" no>Longhorn</span>:**
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get pvc -n prod
 ```
 
-你应该能在列表中看到 `market-data-vol`：<span id="assignment.62.2" lang="zh" hist="vertrex-bank">表现为云原生存储的银行数据盘</span>。
+You should recognize `market-data-vol` in the list: <span id="assignment.62.2" lang="en" hist="vertrex-bank">a banking data drive, expressed as cloud-native storage</span>.
 
-💼 为什么这很重要？
+💼 Why does this matter?
 ========================
 
-- **数天缩短至数分钟。** 原本依赖工单、跨多团队的资源配置流程缩减为了两分钟的自助服务工作流，<span id="assignment.62.3" lang="zh" hist="vertrex-bank">在实时市场危机期间。</span>
-- **由构建保证的一致性。** 黄金镜像加上 cloud-init 意味着量化分析人员请求的每个引擎在启动时都完全一致、配置完备且即开即用。
-- **无闲置存储。** <span id="assignment.6.4" lang="nolang" no>Volumes</span> 会按需从共享的 <span id="assignment.2.8" lang="nolang" no>Longhorn</span> 池中划分分配。</span>
+- **Days become minutes.** A ticket-driven, multi-team provisioning process collapsed into a two-minute self-service workflow, <span id="assignment.62.3" lang="en" hist="vertrex-bank">during a live market crisis.</span>
+- **Consistency by construction.** Golden images plus cloud-init mean every engine the quants request boots identical, configured, and ready.
+- **No stranded storage.** <span id="assignment.6.4" lang="nolang" no>Volumes</span> are carved from the shared <span id="assignment.2.8" lang="nolang" no>Longhorn</span> pool on demand.
+</span>
 
 <div id="305" class="story">
 
-<span id="assignment.63" lang="zh" hist="vertrex-bank">你通过无线电向交易大厅回复。*“你们的引擎已上线，数据卷已挂载。”*危机得以化解——但这一天还远未结束。</span>
+<span id="assignment.63" lang="en" hist="vertrex-bank">
+You radio back to the trading floor. *"Your engine is online and the data volume is attached."* The crisis is averted — but the day is far from over.
+</span>
 
 </div>
 
-<span id="assignment.64" lang="zh" no>点击 <span id="assignment.32.1" lang="nolang" no>**Check**</span> 继续。 🌊
+<span id="assignment.64" lang="en" no>
+Click <span id="assignment.32.1" lang="nolang" no>**Check**</span> to continue. 🌊
 
-📚 更多信息
-===================</span>
+📚 More information
+===================
+</span>
 
 - [Creating <span id="assignment.6.2" lang="nolang" no>Virtual Machines</span>](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/create-vm.html)
 - [<span id="ch1.intro1.2" lang="nolang" no>SUSE Virtualization</span>: Overview](https://documentation.suse.com/cloudnative/virtualization/latest/en/introduction/overview.html)

@@ -2,8 +2,10 @@
 slug: the-unthinkable-error-snapshots
 id: nkrkc4vyyywt
 type: challenge
-title: '<span id="assignment.116" lang="zh" hist="vertrex-bank">⏪ 第六章：难以想象的错误</span>'
-teaser: <span id="assignment.117" lang="zh" hist="vertrex-bank">鼠标一滑，刚刚删除了价值 1 亿美元的结算记录。利用虚拟机快照回溯时光，在安全的预发布克隆环境中验证恢复，再通过定期的集群外备份实现持久保护。</span>
+title: '<span id="assignment.116" lang="en" hist="vertrex-bank">⏪ Chapter 6: The Unthinkable Error</span>'
+teaser: <span id="assignment.117" lang="en" hist="vertrex-bank">A slipped cursor just deleted a $100M settlement record. Turn back the clock
+  with VM snapshots, verify the recovery in a safe staging clone, then make protection
+  permanent with scheduled off-cluster backups.</span>
 tabs:
 - id: lygpkmkmyndn
   title: SUSE Virtualization UI
@@ -26,8 +28,12 @@ difficulty: intermediate
 timelimit: 3600
 enhanced_loading: null
 ---
-<span id="assignment.118" lang="zh" hist="vertrex-bank">⏪ 第6章：<span id="assignment.118.1" lang="zh" no>难以想象的错误</span>
-===================================</span>
+<span id="assignment.118" lang="en" hist="vertrex-bank">
+
+⏪ Chapter 6: <span id="assignment.118.1" lang="en" no>The Unthinkable Error</span>
+===================================
+
+</span>
 
 <style type="text/css">
   * {
@@ -137,37 +143,43 @@ enhanced_loading: null
 
 <div id="601" class="story">
 
-<span id="assignment.119" lang="zh" hist="vertrex-bank">第二天清晨，初级数据库管理员办公桌前传来的一阵压抑的抽泣声，骤然打破了夜班后那疲惫的沉寂。
+<span id="assignment.119" lang="en" hist="vertrex-bank">
+The next morning, the exhausted silence of the night shift is abruptly broken by a muffled sob coming from the junior database administrator's desk.
 
-你和莎拉立刻快步走上前去。那名初级管理员正满脸惊恐地死死盯着屏幕，悬在键盘上的双手止不住地颤抖。刚才在尝试清理核心交易账本服务器上的陈旧临时文件时，他的光标滑了一下，不慎在错误的目录下执行了递归删除命令。
+You and Sarah walk over immediately. The junior admin is staring at his screen in abject horror, his hands shaking over his keyboard. While attempting to clear out stale temporary files on the primary <b class="highlightcopy">transaction-ledger</b> server, his cursor slipped. He accidentally executed a recursive delete command on the wrong directory.
 
-一笔就在几分钟前才刚完成的、金额高达一亿美元的企业交易结算记录，已被彻底从磁盘上抹去。
+A <b class="danger">one hundred million dollar</b> corporate transaction settlement record, finalized only moments before, has been wiped entirely from the disk.
 
-“我把它给毁了，”管理员颤抖着低语道，“磁带备份要到午夜才会运行。数据彻底没了。”
+*"I destroyed it,"* the admin whispers, trembling. *"The backup tape run does not happen until midnight. The data is just gone."*
 
-莎拉闭上双眼，揉了揉太阳穴，准备迎接这件事对银行股价和声誉带来的毁灭性打击。然而，你稳稳地将一只手搭在管理员的肩膀上。
+Sarah closes her eyes, rubbing her temples, bracing for the devastating impact this will have on the bank's stock price and reputation. But you place a steady hand on the admin's shoulder.
 
-“数据并没有丢，”你平静地说道，“我们的新存储架构依赖于分布式块级快照。就在早班开始前，我刚做了一次基准状态捕获。”
+*"The data isn't gone,"* you say calmly. *"Our new storage architecture relies on distributed block-level snapshots. I took a baseline state capture right before the morning shift started."*
 
-你走到他的终端前。是时候让时光倒流了。但你必须万分小心：**在覆盖生产环境之前，你需要在安全的沙箱中验证恢复的数据**。</span>
+You step up to his terminal. It is time to turn back the clock. But you must be careful: you want to **verify the restored data in a safe sandbox before overwriting production**.
+</span>
 
 </div>
 
-<span id="assignment.120" lang="zh" no>## 🎯 你的任务目标
+<span id="assignment.120" lang="en" no>
+<div class="missionbox">
 
-1. 模拟记录的创建与销毁
-2. 从快照克隆暂存环境
-3. 验证暂存沙箱中的数据
-4. 恢复生产系统
-5. 连接 <span id="assignment.120.1" lang="nolang" hist="vertrex-bank">bank's off-cluster backup vault</span>
-6. 设置定时备份
+## 🎯 Your Quest Objectives
 
+1. Simulate the creation and destruction of the record
+2. Clone a staging environment from the snapshot
+3. Verify the data in the staging sandbox
+4. Restore the production system
+5. Connect the <span id="assignment.120.1" lang="nolang" hist="vertrex-bank">bank's off-cluster backup vault</span>
+6. Put backups on a schedule
 
+</div>
 
-🔐 登录凭据
+🔐 Login Credentials
 ====================
 
-<span id="assignment.69.1" lang="nolang" no>**SUSE Virtualization**</span> UI 与 **Rancher Prime** UI 使用相同的凭据。</span>
+The <span id="assignment.69.1" lang="nolang" no>**SUSE Virtualization**</span> UI and **Rancher Prime** UI use the same credentials.
+</span>
 
 <span id="assignment.70" lang="nolang" no>Username:</span>
 
@@ -191,28 +203,33 @@ admin
 
 
 
-<span id="assignment.121" lang="zh" no>💥 任务 1：模拟记录的创建与销毁
+<span id="assignment.121" lang="en" no>
+💥 Task 1: Simulate the creation and destruction of the record
 ==============================================================
 
+<div style='align: middle; margin: 15px;'>
+  <img class="animatedgif" src="../assets/chapter6_video1.gif"/>
+</div>
 
+You will replay this morning's events yourself, so you understand exactly what the snapshot protects.
 
-
-你将亲自重现今天早上的事件，从而确切理解快照所保护的内容。
-
-在</span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.122" lang="zh" no>，登录虚拟机（虚拟机启动可能需要几分钟）：
+In the </span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.122" lang="en" no>, log into the virtual machine (it may take a couple of minutes until the VM starts):
 
 ```bash,wrap,run
 while [[ "${IPA}" ==  "" ]]; do IPA=`kubectl --kubeconfig .rodeo/harvester-kubeconfig get vmi core-services -n prod -o jsonpath='{.status.interfaces[0].ipAddress}'|grep -v ':'`; sleep 5; echo -n '.'; done ; while [[ "$?" != "0" ]] ; do ssh -T -o StrictHostKeyChecking=accept-new sles@${IPA} 2>/dev/null ; sleep 5; done ; ssh -o StrictHostKeyChecking=accept-new sles@${IPA}
 
 ```
 
-准确输入以下内容，将高度敏感的交易记录生成到磁盘：
+Generate the highly sensitive transaction record onto the disk by typing exactly this:
 
 ```bash,wrap,run
 echo "CLIENT: BRUCE WAYNE | AMOUNT: 100,000,000 | STATUS: CLEARED" > /home/sles/ledger.txt
 ```
 
-**现在捕获基线。**切换到</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.123" lang="zh" no>1. 导航至 <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span>，然后找到以下虚拟机并点击其旁边的  按钮：</span>
+**Now capture the baseline.** Switch to the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.123" lang="en" no>:
+
+1. Navigate to <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span>, then locate the following VM and click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> button next to it:
+</span>
 
 <div class="cred">
 
@@ -221,8 +238,10 @@ core-services
 ```
 
 </div>
-<span id="assignment.124" lang="zh" no>2. 点击 <span id="assignment.124.1" lang="nolang" no>**Take Virtual Machine Snapshot**</span>
-3. 将其命名为：</span>
+<span id="assignment.124" lang="en" no>
+2. Click on <span id="assignment.124.1" lang="nolang" no>**Take Virtual Machine Snapshot**</span>
+3. Name it:
+</span>
 
 <div class="cred">
 
@@ -232,42 +251,44 @@ pre-disaster-backup
 
 </div>
 
-<span id="assignment.125" lang="zh" no>4. 点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>
+<span id="assignment.125" lang="en" no>
+4. Click on <span id="assignment.19.3" lang="nolang" no>**Create**</span>
 
-5. 导航至 <span id="assignment.125.1" lang="nolang" no>**Backup and Snapshots**</span>，然后点击 <span id="assignment.125.2" lang="nolang" no>**Virtual Machine Snapshots**</span> 并等待我们刚刚创建的那一项状态变为 <span id="assignment.125.3" lang="nolang" no>**Ready**</span>：回滚点已设置
+5. Navigate to <span id="assignment.125.1" lang="nolang" no>**Backup and Snapshots**</span>, then click on <span id="assignment.125.2" lang="nolang" no>**Virtual Machine Snapshots**</span> and wait for one we just created to have the state <span id="assignment.125.3" lang="nolang" no>**Ready**</span>: the rollback point is set
 
 
-返回到</span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.126" lang="zh" no>并模拟初级管理员犯下的严重错误：
+Return to the </span> [button label="Cluster Terminal" variant="success"](tab-1) <span id="assignment.126" lang="en" no> and simulate the junior admin's terrible mistake:
 
 ```bash,run
 rm -f /home/sles/ledger.txt
 ```
 
-一亿美元，就这样从磁盘上消失了。退出虚拟机控制台：
+One hundred million dollars, gone from the disk. Leave the VM console:
 
 ```bash,run
 exit
 ```
 
 
-🧪 任务 2：从快照克隆暂存环境
+🧪 Task 2: Clone a staging environment from the snapshot
 ========================================================
 
+<div style='align: middle; margin: 15px;'>
+  <img class="animatedgif" src="../assets/chapter6_video2.gif"/>
+</div>
 
-  
+Instead of immediately restoring production, you will build a **clone** to verify the data first, non-destructive recovery is always advised.
 
+In the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.127" lang="en" no>.
 
-与其立即恢复生产环境，你将先构建一个**克隆**来验证数据，始终建议采用非破坏性恢复方式。
+1. Navigate to <span id="assignment.125.1" lang="nolang" no>**Backup and Snapshots**</span>, then click on <span id="assignment.125.2" lang="nolang" no>**Virtual Machine Snapshots**</span>
 
-在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.127" lang="zh" no>.
+2. Click on <span id="assignment.127.1" lang="nolang" no>**pre-disaster-backup**</span> snapshot:
 
-1. 导航至 <span id="assignment.125.1" lang="nolang" no>**Backup and Snapshots**</span>，然后点击 <span id="assignment.125.2" lang="nolang" no>**Virtual Machine Snapshots**</span>
+3. Click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> next to it and select <span id="assignment.127.2" lang="nolang" no>**Restore New**</span>
 
-2. 点击 <span id="assignment.127.1" lang="nolang" no>**pre-disaster-backup**</span> 快照：
-
-3. 点击其旁边的  并选择 <span id="assignment.127.2" lang="nolang" no>**Restore New**</span>
-
-4. 为新虚拟机命名：</span>
+4. Name the new virtual machine:
+</span>
 
 
 <div class="cred">
@@ -279,26 +300,28 @@ core-services-staging-verify
 </div>
 
 
-<span id="assignment.128" lang="zh" no>5. 点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>
+<span id="assignment.128" lang="en" no>
+5. Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>
 
 
 > [!Note]
-> 由于本实验中使用的硬件，此过程耗时将长于正常情况，请继续进行下一项任务。
+> Due to the hardware used in this lab this process will take longer than in normal conditions please continue to the next task.
 
 
 
-🏦 任务 3：连接集群外备份库
+🏦 Task 3: Connect the off-cluster backup vault
 ======================================================
 
+<div style='align: middle; margin: 15px;'>
+  <img class="animatedgif" src="../assets/chapter6_video3.gif"/>
+</div>
 
-  
+Snapshots saved us this morning, but snapshots live on the **same cluster** as the workload. They protect against fat fingers, but not against physical damage or cyber attacks. For real disaster recovery we operate an off-cluster **backup vault**: an NFS share on a separate storage system. Time to plug it in.
 
+In the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.129" lang="en" no>:
 
-快照今天上午挽救了我们，但快照与工作负载位于**同一个集群**上。它们可以防止误操作，但无法防范物理损坏或网络攻击。为了实现真正的灾难恢复，我们运行着一个集群外的**备份库**：即独立存储系统上的 NFS 共享。现在是时候将其接入了。
-
-在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.129" lang="zh" no>：
-
-1. 前往 <span id="assignment.129.1" lang="nolang" no>**Advanced > Settings**</span> 并找到：</span>
+1. Go to <span id="assignment.129.1" lang="nolang" no>**Advanced > Settings**</span> and locate:
+</span>
 
 <div class="cred">
 
@@ -307,10 +330,12 @@ backup-target
 ```
 
 </div>
-<span id="assignment.130" lang="zh" no>2. 点击其所在行上的 并选择 <span id="assignment.130.1" lang="nolang" no>**Edit Setting**</span>，添加以下内容：
+<span id="assignment.130" lang="en" no>
+2. Click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> on its row and select <span id="assignment.130.1" lang="nolang" no>**Edit Setting**</span>, add the following:
 
-- <span id="assignment.110.2" lang="nolang" no>**Type**</span>：<span id="assignment.130.2" lang="nolang" no><b class="highlightcopy">NFS</b></span>
-- <span id="assignment.130.3" lang="nolang" no>**Endpoint**</span>：</span>
+- <span id="assignment.110.2" lang="nolang" no>**Type**</span>: <span id="assignment.130.2" lang="nolang" no><b class="highlightcopy">NFS</b></span>
+- <span id="assignment.130.3" lang="nolang" no>**Endpoint**</span>:
+</span>
 
 <div class="cred">
 
@@ -320,32 +345,42 @@ backup-target
 
 </div>
 
-<span id="assignment.131" lang="zh" no>3. 点击 <span id="assignment.114.7" lang="nolang" no>**Save**</span>
+<span id="assignment.131" lang="en" no>
+3. Click <span id="assignment.114.7" lang="nolang" no>**Save**</span>
 
-集群现在可以将完整的虚拟机备份传输出集群，这相当于现代版的午夜磁带备份，只是去掉了“午夜”。**S3** 存储桶同样可以作为端点使用；在生产部署中，它通常会指向物理上隔离的设施。
+The cluster can now ship complete VM backups off the cluster, the modern equivalent of the midnight tape run, minus the midnight. An **S3** bucket works just as well as an endpoint; in a production deployment this would point to a physically separated facility.
 
 
-⏰ 任务 4：设置定时备份
-====================================</span>
+⏰ Task 4: Put backups on a schedule
+====================================
+
+<div style='align: middle; margin: 15px;'>
+  <img class="animatedgif" src="../assets/chapter6_video4.gif"/>
+</div>
+</span>
 
 <div id="602" class="story">
-<span id="assignment.132" lang="zh" hist="vertrex-bank">临时快照能解一时之急，策略方保银行日日平安。</span>
+<span id="assignment.132" lang="en" hist="vertrex-bank">
+Ad-hoc snapshots can save the day once; policy keeps the bank safe every day after.
+</span>
 </div>
 
-<span id="assignment.133" lang="zh" no>将 core-services 本身纳入自动备份计划，这样就再也不需要有人记着手动执行此操作了。
+<span id="assignment.133" lang="en" no>
+Put <b class="highlightcopy">core-services</b> itself under an automatic backup schedule so nobody ever has to remember to do this by hand again.
 
 
-在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.134" lang="zh" no>:
+In the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.134" lang="en" no>:
 
-1. 前往 <span id="assignment.134.1" lang="nolang" no>**Backup & Snapshot > Virtual Machine Schedules**</span> 并点击 <span id="assignment.134.2" lang="nolang" no>**Create schedule**</span>
-2. 设置以下详情：
+1. Go to <span id="assignment.134.1" lang="nolang" no>**Backup & Snapshot > Virtual Machine Schedules**</span> and click <span id="assignment.134.2" lang="nolang" no>**Create schedule**</span>
+2. Set the following details:
 
   - <span id="assignment.39.3" lang="nolang" no>**Namespace**</span>: <span id="assignment.55.2" lang="nolang" no><b class="highlightcopy">prod</b></span>
   - <span id="assignment.134.3" lang="nolang" no>**Virtual Machine Name**</span>: <span id="assignment.134.4" lang="nolang" no><b class="highlightcopy">core-services</b></span>
   - <span id="assignment.134.5" lang="nolang" no>**Basics**</span>:
-    - <span id="assignment.134.6" lang="nolang" no>**Retain:**</span> 5
-    - <span id="assignment.134.7" lang="nolang" no>**Max Failure:**</span> 2
-    - <span id="assignment.134.8" lang="nolang" no>**Cron Schedule:**</span>（在第 00 分钟，每 5 小时）</span>
+    - <span id="assignment.134.6" lang="nolang" no>**Retain:**</span> <b class="highlightcopy">5</b>
+    - <span id="assignment.134.7" lang="nolang" no>**Max Failure:**</span> <b class="highlightcopy">2</b>
+    - <span id="assignment.134.8" lang="nolang" no>**Cron Schedule:**</span> (at minute 00, every 5 hours)
+</span>
 
 <div class="cred">
 
@@ -356,32 +391,34 @@ backup-target
 </div>
 
 
-<span id="assignment.135" lang="zh" no>3. 点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>
+<span id="assignment.135" lang="en" no>
+3. Click <span id="assignment.19.3" lang="nolang" no>**Create**</span>
 
-从现在起，平台将每五小时将虚拟机备份到 NFS 保管库，保留最近的五个副本，并在连续两次运行失败时暂停计划。一次设置，永久保护。
+From now on the platform backs the VM up to the NFS vault every five hours, keeps the five most recent copies, and pauses the schedule if two consecutive runs fail. Set once, protected forever.
 
 
 
-🔍 任务 5：验证暂存沙箱中的数据
+🔍 Task 5: Verify the data in the staging sandbox
 =================================================
 
+<div style='align: middle; margin: 15px;'>
+  <img class="animatedgif" src="../assets/chapter6_video5.gif"/>
+</div>
 
-  
+Now that <b class="highlightcopy">core-services-staging-verify</b> is up and running, let's verify the file is there.
 
+This time we will use the graphical console, since the VM has no network.
 
-既然 core-services-staging-verify 已启动并运行，让我们验证该文件是否存在。
+In the </span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.136" lang="en" no>:
 
-由于该虚拟机没有网络，这次我们将使用图形控制台。
-
-在</span> [button label="SUSE Virtualization UI" variant="success"](tab-0) <span id="assignment.136" lang="zh" no>:
-
-1. 前往 <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span>
-2. 点击 <span id="assignment.61.1" lang="nolang" no>**Console**</span> 下拉菜单并选择 <span id="assignment.136.1" lang="nolang" no>**Open in WebVNC**</span>，将弹出一个带有终端的新窗口，您可以根据需要调整其大小。
-3. 使用以下凭据登录：
+1. Go to <span id="assignment.40.2" lang="nolang" no>**Virtual Machines**</span>
+2. Click <span id="assignment.61.1" lang="nolang" no>**Console**</span> drop-down and select <span id="assignment.136.1" lang="nolang" no>**Open in WebVNC**</span>, a new window will appear with the terminal, feel free to resize it.
+3. Login using the following credentials:
    - <span id="assignment.136.2" lang="nolang" no>**username**</span>: 'sles'
    - <span id="assignment.136.3" lang="nolang" no>**password**</span>: '1234'
 
-4. 进入后运行以下命令：</span>
+4. Once inside run the following command:
+</span>
 
 
 <div class="cred">
@@ -392,68 +429,70 @@ cat /home/sles/ledger.txt
 
 </div>
 
-<span id="assignment.137" lang="zh" no>5. 它应该返回：
+<span id="assignment.137" lang="en" no>
+5. It should return:
 
 **CLIENT: BRUCE WAYNE | AMOUNT: 100,000,000 | STATUS: CLEARED**
 
 
-文本打印无误。<span id="assignment.137.1" lang="zh" hist="vertrex-bank">**数据是安全的。**</span>
+The text prints flawlessly. <span id="assignment.137.1" lang="en" hist="vertrex-bank">**The data is safe.**</span>
 
 
-现在让我们删除不再需要的克隆。
+Now let's delete the clone we no longer need.
 
-1. 关闭控制台窗口。
-2. 点击 **core-services-staging-verify** 行中的 ，并选择 <span id="assignment.137.2" lang="nolang" no>**Delete**</span>，然后再次选择 <span id="assignment.137.2" lang="nolang" no>**Delete**</span>。
+1. Close the window with the console.
+2. Click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> on **core-services-staging-verify** row and select <span id="assignment.137.2" lang="nolang" no>**Delete**</span>, and again <span id="assignment.137.2" lang="nolang" no>**Delete**</span>.
 
 
 
-♻️ 任务 6：恢复生产系统
+♻️ Task 6: Restore the production system
 =========================================
 
+<div style='align: middle; margin: 15px;'>
+  <img class="animatedgif" src="../assets/chapter6_video6.gif"/>
+</div>
 
-  
+Now that you have verified the snapshot's integrity, proceed to restore the production system:
+
+1. Go to **<span id="assignment.6.2" lang="nolang" no>Virtual Machines</span>**
+2. Click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> on **core-services** row and select <span id="assignment.137.3" lang="nolang" no>**Stop**</span>, and again <span id="assignment.74.2" lang="nolang" no>**Apply**</span>.
+3. Once it has completely stopped, navigate to <span id="assignment.125.1" lang="nolang" no>**Backup and Snapshots**</span>, then click on <span id="assignment.125.2" lang="nolang" no>**Virtual Machine Snapshots**</span>
+
+4. Click on **pre-disaster-backup** snapshot:
+
+5. Click the <img class="embedded_img" desc="three vertical dots" src="../assets/three_vertical_dots.png"/> next to it and select <span id="assignment.137.4" lang="nolang" no>**Replace Existing**</span>
+
+6. Click on <span id="assignment.19.3" lang="nolang" no>**Create**</span>
+
+The VM will power itself back up because that is what the run strategy defines.
+
+Optionally, SSH back and `cat` the file one last time, then logout of the VM. <span id="assignment.137.5" lang="en" hist="vertrex-bank">The record is back where it belongs.</span>
 
 
-现在您已经验证了快照的完整性，请继续恢复生产系统：
-
-1. 前往 **<span id="assignment.6.2" lang="nolang" no>Virtual Machines</span>**
-2. 点击 **core-services** 行中的 ，并选择 <span id="assignment.137.3" lang="nolang" no>**Stop**</span>，然后再次选择 <span id="assignment.74.2" lang="nolang" no>**Apply**</span>。
-3. 完全停止后，导航至 <span id="assignment.125.1" lang="nolang" no>**Backup and Snapshots**</span>，然后点击 <span id="assignment.125.2" lang="nolang" no>**Virtual Machine Snapshots**</span>
-
-4. 点击 **pre-disaster-backup** 快照：
-
-5. 点击其旁边的 ，并选择 <span id="assignment.137.4" lang="nolang" no>**Replace Existing**</span>
-
-6. 点击 <span id="assignment.19.3" lang="nolang" no>**Create**</span>
-
-虚拟机将自行重新开机，因为这是运行策略所定义的。
-
-（可选）重新通过 SSH 连接并最后一次 `cat` 该文件，然后退出虚拟机。<span id="assignment.137.5" lang="zh" hist="vertrex-bank">纪录回到了属于它的地方。</span>
-
-
-🏋️ 附加演练：探究安全网背后的运行机制（可选）
+🏋️ Bonus Drills: see the machinery behind the safety net (optional)
 ======================================================================
 
-- **致对命令行充满好奇的用户：**每个虚拟机快照都是基于卷级快照构建的，并且它们中的每一个都是 API 对象，您新建的备份计划也是如此：
+- **For the command-line curious:** each VM snapshot is built from volume-level snapshots, and every one of them is an API object, as is your new backup schedule:
 
 ```bash,wrap,run
 kubectl --kubeconfig .rodeo/harvester-kubeconfig get VirtualMachineBackup -A; kubectl --kubeconfig .rodeo/harvester-kubeconfig get volumesnapshots -A; kubectl --kubeconfig .rodeo/harvester-kubeconfig get schedulevmbackups -A
 ```
 
 > [!NOTE]
-> 运行这些命令之前，请确保已退出虚拟机。
+> Make sure you log out of the VM before running these commands.
 
 
-💼 为什么这很重要？
+💼 Why does this matter?
 ==============================================
 
-- **人为失误不再具有灾难性。** 恢复过程从“等待午夜磁带并祈祷”变成了 5 分钟的自助回滚。
-- **覆盖前先验证。** 恢复到克隆意味着您绝不会用未经检验的备份在生产环境中冒险，这种模式能让审计员和初级管理员都睡个好觉。
-- **保护现已成为策略，而非个人英雄主义。** 集群外的 NFS 备份库和每 5 小时一次的备份计划，意味着从现在起安全网将自动运转。
+- **Human error stops being catastrophic.** Recovery went from "wait for midnight tapes and pray" to a five-minute, self-service rollback.
+- **Verify before you overwrite.** Restoring to a clone means you never gamble production on an unverified backup, a pattern your auditors and your junior admins will both sleep better with.
+- **Protection is now policy, not heroics.** An off-cluster NFS backup vault and a five-hourly backup schedule mean the safety net runs itself from here on.
 
-点击 <span id="assignment.32.1" lang="nolang" no>**Check**</span> 继续。🤠
+Click <span id="assignment.32.1" lang="nolang" no>**Check**</span> to continue. 🤠
 
-📚 更多信息
-===================</span>
+📚 More information
+===================
+</span>
 
 - [Virtual Machine Backup and Restore](https://documentation.suse.com/cloudnative/virtualization/latest/en/virtual-machines/backup-restore.html)
