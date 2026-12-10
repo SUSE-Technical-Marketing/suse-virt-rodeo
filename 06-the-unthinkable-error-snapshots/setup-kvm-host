@@ -81,6 +81,16 @@ else
   SSH_PUBKEY="$(cat "${SSH_PUBKEY_FILE}")"
 fi
 
+# Labs run outside Instruqt (the rodeo player) give students an unprivileged
+# shell with no access to /root/.ssh. rodeo puts a shared lab VM key at
+# /opt/suse-virt-workshop/lab-vm-key for them; authorize it too when present.
+# Instruqt has no such file, so nothing changes there.
+STUDENT_PUBKEY_FILE="/opt/suse-virt-workshop/lab-vm-key.pub"
+STUDENT_KEY_LINE=""
+if [ -f "${STUDENT_PUBKEY_FILE}" ]; then
+  STUDENT_KEY_LINE="              - $(cat "${STUDENT_PUBKEY_FILE}")"
+fi
+
 IMAGE_URL="http://192.168.122.1:8889/SLES15-SP7-Minimal-VM.x86_64-Cloud-GM.qcow2"
 IMAGE_DISPLAY_NAME="SLES15-SP7-Minimal-VM.x86_64-Cloud-GM.qcow2"
 
@@ -201,6 +211,7 @@ spec:
             hostname: ${VM_NAME}
             ssh_authorized_keys:
               - ${SSH_PUBKEY}
+${STUDENT_KEY_LINE}
             chpasswd:
               expire: False
               list: |
