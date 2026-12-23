@@ -281,7 +281,7 @@ core-services-staging-verify
 
 
 > [!Note]
-> Devido ao hardware usado neste laboratório, esse processo levará mais tempo do que em condições normais; por favor, continue para a próxima tarefa.
+> No hardware deste laboratório, a restauração leva alguns minutos. Aguarde até que **core-services-staging-verify** apareça como **Running** em **Virtual Machines** antes de começar a Tarefa 3: o destino de backup não pode ser alterado enquanto uma máquina virtual ainda estiver sendo restaurada.
 
 
 
