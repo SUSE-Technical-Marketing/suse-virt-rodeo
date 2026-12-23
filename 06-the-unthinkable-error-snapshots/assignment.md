@@ -286,7 +286,7 @@ core-services-staging-verify
 
 
 > [!Note]
-> A causa dell'hardware utilizzato in questo lab, questo processo richiederà più tempo rispetto alle normali condizioni; continua pure con l'attività successiva.
+> Sull'hardware di questo lab il ripristino richiede alcuni minuti. Attendi che **core-services-staging-verify** risulti **Running** in **Virtual Machines** prima di iniziare l'Attività 3: il target di backup non può essere modificato mentre una macchina virtuale è ancora in fase di ripristino.
 
 
 
