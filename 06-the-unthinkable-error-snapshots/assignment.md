@@ -283,7 +283,7 @@ core-services-staging-verify
 
 
 > [!Note]
-> 由于本实验中使用的硬件，此过程耗时将长于正常情况，请继续进行下一项任务。
+> 在本实验的硬件上，恢复需要几分钟。请等到 **Virtual Machines** 中的 **core-services-staging-verify** 显示为 **Running** 后，再开始任务 3：虚拟机仍在恢复时，无法更改备份目标。
 
 
 
