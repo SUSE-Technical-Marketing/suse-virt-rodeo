@@ -287,7 +287,7 @@ core-services-staging-verify
 
 
 > [!Note]
-> 由於本實驗所使用的硬體設備，此作業所需的時間會比一般情況更長，請繼續進行下一項任務。
+> 在本實驗的硬體上，還原需要幾分鐘。請等到 **Virtual Machines** 中的 **core-services-staging-verify** 顯示為 **Running** 後，再開始任務 3：虛擬機器仍在還原時，無法變更備份目標。
 
 
 
