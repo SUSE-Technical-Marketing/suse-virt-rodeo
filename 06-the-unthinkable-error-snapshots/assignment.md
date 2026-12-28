@@ -305,7 +305,7 @@ core-services-staging-verify
 
 
 > [!Note]
-> Due to the hardware used in this lab this process will take longer than in normal conditions please continue to the next task.
+> On this lab's hardware the restore takes a few minutes. Wait until **core-services-staging-verify** shows **Running** in **Virtual Machines** before you start Task 3: the backup target cannot be changed while a virtual machine is still being restored.
 
 
 
